@@ -6,44 +6,19 @@
    ========================================================================== */
 
 :root {
-  --canopy-0: #04110a;
-  --canopy-1: #082013;
-  --canopy-2: #0d2e1b;
-  --canopy-3: #144026;
-  --canopy-4: #1d5633;
-
   --leaf: #9be36a;
   --leaf-hi: #d9f8aa;
-  --moss: #5aa83c;
-  --moss-deep: #2f6b34;
-  --vine: #3f8a45;
 
   --sun: #f6c453;
   --sun-hi: #ffe08a;
-  --amber: #d9862b;
-  --amber-deep: #9c5518;
 
   --bark-0: #140d07;
-  --bark-1: #2a1c0e;
-  --bark-2: #463019;
-  --bark-3: #6b4a26;
-  --bark-4: #8a653a;
-
   --sand: #f7ecd2;
-  --sand-2: #ecd9b4;
-  --ink: #1b2a16;
-  --ink-soft: #43552f;
-
-  --berry: #e2613a;
-  --berry-deep: #9c3a1f;
-  --sky: #8fd0e8;
 
   --text: #f3ecd8;
   --muted: #cfd6b9;
   --faint: #a9b696;
 
-  --panel: #0e2719;
-  --panel-2: #123220;
   --line: #244d35;
 
   --mono: "Courier New", Courier, ui-monospace, Consolas, monospace;
@@ -1690,10 +1665,6 @@ section[id] {
   color: var(--faint);
 }
 
-.cell-code .arrow {
-  color: var(--sun);
-}
-
 .cell-code .cb-line,
 .cell-hash-short .cb-line {
   display: block;
@@ -1997,6 +1968,8 @@ section[id] {
   font-weight: 400;
   font-size: 13.5px;
   color: #cdd3b9;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .copy-btn {
