@@ -1,0 +1,40 @@
+Disney's Tarzan Recompiled @VERSION@ - Windows x64
+==================================================
+
+Run TarzanRecomp.exe.
+
+This package contains NO game disc image, NO retail BIOS image and NO
+generated game code. You need:
+
+  * Your own legal dump of Disney's Tarzan (USA Original, SCUS-94456) as a
+    .cue + .bin pair. Convert .chd to CUE/BIN first (for example chdman
+    extractcd). The USA Original disc has two tracks stored in one .bin:
+    Track 01 Mode 2/2352 data (224,341 sectors) and Track 02 CD-DA audio
+    (13,650 sectors, including its 150-frame pregap); 559,754,832 bytes in
+    total (237,991 sectors).
+      Whole-file SHA-1: 88745d36c18399ef3a7607486342ef42fbbb6321
+      Whole-file MD5:   3e45942404e1f2db4b95ca719bc696c7
+      Track 01 SHA-1:   148e142b75349cf6b10c4973272c7491bc8ff0a3
+    The USA Rerelease (SLUS-01537) and PAL/JP discs are not supported.
+  * Optionally your own SCPH-5501 (USA v3.0) BIOS dump
+    (MD5 490f666e1afb15b7362b406ed1cea246). The bundled open-source
+    OpenBIOS backend also runs the verified route.
+
+On first launch the launcher asks for the disc image. Select your dump; if
+you want to use the SCPH-5501 image, point the BIOS option at your own
+scph5501.bin. Settings, memory cards and saves stay next to the executable.
+
+Keyboard and gamepad mappings can be changed in the launcher. Verified
+inputs (standard PlayStation pad): D-pad to move / run, Cross to confirm,
+skip the story FMV and jump, Square action pose, Circle crouch, Up to climb
+the foreground tree trunk, Triangle to go back in menus, Start to confirm
+at the title and to pause/unpause in gameplay.
+
+Status: v0.1.0 alpha. Verified: cold boot through the SCEA/Disney/Eurocom
+logos and opening FMV, title menu, Options/Load Game screens, story FMV and
+"Welcome to the Jungle" card, and Level 1 gameplay (run, jump, pickups,
+climb, pause/unpause). Untested: levels 2-13, bosses, bonus levels, endings,
+combat, in-game memory-card save/load and audio by ear. With --bios
+scph5501.bin the runtime logs HLE BIOS with the shell skipped.
+See README.md, CHANGELOG.md and the online tracker:
+https://neck0l.github.io/tarzan-recomp/

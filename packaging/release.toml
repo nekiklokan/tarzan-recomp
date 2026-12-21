@@ -1,0 +1,31 @@
+# Release recipe for Disney's Tarzan Recompiled (schema 1).
+# title.py add rendered the defaults ("Tarzan", "OpenBIOS;SCPH1001" pin in the
+# shared packager). This title links OpenBIOS + SCPH-5501 (USA v3.0) instead,
+# so packages are cut with tools/package_release.py: title.py build --mode
+# release, stage the runtime files, then create_release_zip.py.
+schema = 1
+
+[product]
+name = "TarzanRecomp"
+display_name = "Disney's Tarzan Recompiled"
+exe_name = "TarzanRecomp"
+version_file = "VERSION"
+
+[build]
+cmake_args = ["-DPSX_SDL_BACKEND=SDL3", "-DPSX_PGXP_VARIANT=OFF"]
+
+[aot]
+mode = "none"
+# Add a reviewed title AOT profile (aot/overlays.json, AE./AF. overlays) once
+# the overlay pipeline lands; the scaffold does not invent overlay coverage.
+
+[overlay_toolchain]
+ship = false
+
+[payload]
+start_here = "packaging/release/START_HERE.txt"
+files = ["README.md", "LICENSE"]
+
+[diagnostics]
+game_id = "SCUS-94456"
+package_id = "scus-94456.diagnostics"

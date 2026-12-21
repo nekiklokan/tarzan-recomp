@@ -1,0 +1,117 @@
+{
+  "schema": "tarzan-recomp-launcher-v1",
+  "project": "Disney's Tarzan Recompiled",
+  "version": "0.1.0",
+  "game": {
+    "title": "Disney's Tarzan",
+    "serial": "SCUS-94456",
+    "region": "USA",
+    "revision": "Original",
+    "system": "PS1"
+  },
+  "executable": {
+    "name": "TarzanRecomp.exe",
+    "platform": "windows-x64",
+    "release_package": "TarzanRecomp-0.1.0-windows-x64.zip",
+    "source_build_output": "build/release/TarzanRecomp.exe"
+  },
+  "disc": {
+    "required": true,
+    "formats": ["cue+bin"],
+    "layout": "two tracks in one .bin (237,991 sectors, 559,754,832 bytes): Track 01 Mode 2/2352 data (224,341 sectors, INDEX 01 00:00:00), then Track 02 CD-DA audio (13,650 sectors; INDEX 00 49:51:16 = 150-frame pregap, INDEX 01 49:53:16)",
+    "serial": "SCUS-94456",
+    "size_bytes": 559754832,
+    "md5": "3e45942404e1f2db4b95ca719bc696c7",
+    "sha1": "88745d36c18399ef3a7607486342ef42fbbb6321",
+    "sha256": "b0f1b15b3cb816bf1db303a9946c1843582a118edae22bf4faa1a78316889498",
+    "crc32": "d3443502",
+    "tracks": [
+      {
+        "number": 1,
+        "type": "data",
+        "mode": "MODE2/2352",
+        "sectors": 224341,
+        "size_bytes": 527650032,
+        "md5": "388937cdfd6fde8b67470b7387dfd3b5",
+        "sha1": "148e142b75349cf6b10c4973272c7491bc8ff0a3",
+        "crc32": "f3b327ac"
+      },
+      {
+        "number": 2,
+        "type": "audio",
+        "index00": "49:51:16",
+        "index01": "49:53:16",
+        "pregap_sectors": 150,
+        "sectors": 13650,
+        "size_bytes": 32104800,
+        "md5": "65aea234c174ee35fb574d981fe3fc4f",
+        "sha1": "bd1fde88c2b79e3cf8821c969373460d51f3155a"
+      }
+    ],
+    "toc_fingerprint": "6f15e2db36d26012b49f539842c3988fb290f04c6e378cf2ff7fa19587ee1075",
+    "chd_note": "The runtime requires CUE/BIN. Convert .chd dumps to .cue + .bin first (MAME chdman extractcd, or psxrecomp/tools/psx_chd.py with libchdr) before launching or building."
+  },
+  "bios": [
+    {
+      "name": "OpenBIOS",
+      "required": false,
+      "bundled": true,
+      "path": "bios/openbios.bin",
+      "license": "MIT (PCSX-Redux, recompiled by psxrecomp)",
+      "verified_route": "cold boot through SCEA/Disney Interactive/Eurocom logos and opening FMV, title menu, Options and Load Game screens, story FMV, 'Welcome to the Jungle' card and Level 1 gameplay (run, jump, pickups, climb, pause/unpause)"
+    },
+    {
+      "name": "SCPH-5501",
+      "required": false,
+      "bundled": false,
+      "file": "scph5501.bin",
+      "region": "USA v3.0",
+      "md5": "490f666e1afb15b7362b406ed1cea246",
+      "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+      "note": "Optional SCPH-5501 image linked into the release executable; supply your own dump with --bios. Verified through the same route (runtime logs image=SCPH-5501, bios_backend=HLE (LLE fallback), shell skipped)."
+    }
+  ],
+  "one_time_prepare": {
+    "needed_for": "source builds only (the Windows release zip is already built)",
+    "cwd": "repository root",
+    "command": [
+      "python", "psxrecomp/tools/title.py", "build",
+      "--project-root", ".", "--manifest", "title.toml", "--mode", "release",
+      "--disc", "<Tarzan.cue>", "--jobs", "8",
+      "--cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=<scph5501.bin>",
+      "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
+    ],
+    "outputs": ["build/release/TarzanRecomp.exe"],
+    "note": "Regenerates the game C from your own disc and builds the OpenBIOS + SCPH-5501 image backends. title.toml [build] static_overlays enables the AE./AF. static overlay AOT pipeline from aot/overlays.json; when off, or for uncovered/runtime-patched overlay code, the runtime interpreter is used. Run from a shell (no window opens)."
+  },
+  "run": {
+    "cwd": "package root (or repository root for source builds with game.toml and bios/ beside the exe)",
+    "command": [
+      "TarzanRecomp.exe", "--no-launcher", "--game", "game.toml",
+      "--disc", "<Tarzan.cue>", "--bios", "bios/openbios.bin"
+    ],
+    "retail_bios_command": [
+      "TarzanRecomp.exe", "--no-launcher", "--game", "game.toml",
+      "--disc", "<Tarzan.cue>", "--bios", "<scph5501.bin>"
+    ],
+    "interactive_launcher": "Run TarzanRecomp.exe with no arguments and choose the disc image (CUE/BIN, and optional SCPH-5501 dump) in the launcher window."
+  },
+  "saves": {
+    "memory_card_directory": "saves",
+    "relative_to": "executable directory (game.toml memcard_dir)"
+  },
+  "settings": {
+    "file": "settings.toml",
+    "relative_to": "executable directory",
+    "note": "Written by the launcher/runtime; keep settings.toml and saves/ when updating."
+  },
+  "updates": {
+    "self_update": false,
+    "note": "Manual updates: download a newer release zip, keep your saves/ and settings.toml."
+  },
+  "requirements": {
+    "os": "Windows x64",
+    "graphics": "OpenGL 3.3",
+    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"]
+  }
+}

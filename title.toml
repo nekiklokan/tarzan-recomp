@@ -1,0 +1,11 @@
+[title]
+name = "Disney's Tarzan"
+id = "SCUS-94456"
+players = 1
+executable = "TarzanRecomp"
+window_title = "Disney's Tarzan Recompiled"
+version_file = "VERSION"
+
+[build]
+static_overlays = true
+bios_stems = ["OpenBIOS", "SCPH5501"]

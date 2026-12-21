@@ -1,0 +1,152 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SCUS-94456",
+  "disc_hashes": {
+    "sha1": "88745d36c18399ef3a7607486342ef42fbbb6321"
+  },
+  "expected_records": 2,
+  "strict_bounds": true,
+  "bios_resident": false,
+  "static_output": "build/generated/game/overlays_static.c",
+  "generic_exclude_files": [
+    {
+      "files": [
+        "C/KN."
+      ],
+      "reason": "pointer-table data resource into A/AF. (sha256 e9949bfc4c48c0e29a83af9e6bd429cbe9d7613d687d3e0653802b2ff5437705), not executable code; generic raw-code heuristic misreads it at 0x800D3E2C"
+    }
+  ],
+  "checks": [
+    {
+      "method": "words",
+      "file": "SCUS_944.56",
+      "base": "0x80010000",
+      "file_offset": "0x800",
+      "values": {
+        "0x8005AFA8": "0x80059DE8",
+        "0x8005AFAC": "0x80059DF0",
+        "0x8005AFB0": "0x80059DF0",
+        "0x8005AFB4": "0x00000000",
+        "0x80059DC8": "0x0000010D",
+        "0x80059DCC": "0x000029B8",
+        "0x80059DD0": "0x00000113",
+        "0x80059DD4": "0x00000054",
+        "0x80059DE8": "0x00000128",
+        "0x80059DEC": "0x0001B1C4",
+        "0x80059DF0": "0x0000015F",
+        "0x80059DF4": "0x0005A4C4",
+        "0x800291D0": "0x244298D0",
+        "0x8002920C": "0x3C038006",
+        "0x80029210": "0x2463AFA8",
+        "0x80029214": "0x00111080",
+        "0x80029218": "0x00431021",
+        "0x8002921C": "0x8C440000",
+        "0x80029220": "0x3C058009",
+        "0x80029224": "0x0C004493",
+        "0x80029228": "0x24A598D0",
+        "0x80029248": "0x3C028008",
+        "0x8002924C": "0x8C428D14",
+        "0x80029250": "0x3C038006",
+        "0x80029254": "0x8C420004",
+        "0x8002925C": "0x0040F809",
+        "0x8002926C": "0x8C420008",
+        "0x80029274": "0x0040F809",
+        "0x800292AC": "0x8C42000C"
+      }
+    },
+    {
+      "method": "words",
+      "file": "A/AE.",
+      "base": "0x0",
+      "file_offset": "0x0",
+      "values": {
+        "0x00000000": "0x0001B1C4",
+        "0x00000004": "0x8008A018",
+        "0x00000008": "0x80089B28",
+        "0x0000000C": "0x800898E4",
+        "0x00000010": "0x800A4A94",
+        "0x00000014": "0x27BDFFE8",
+        "0x00000258": "0x3C028009",
+        "0x00000748": "0x27BDFFE8"
+      }
+    },
+    {
+      "method": "words",
+      "file": "A/AF.",
+      "base": "0x0",
+      "file_offset": "0x0",
+      "values": {
+        "0x00000000": "0x0004A55C",
+        "0x00000004": "0x8009FE2C",
+        "0x00000008": "0x8009FD84",
+        "0x0000000C": "0x8009FD38",
+        "0x00000010": "0x800D3E2C",
+        "0x00000014": "0x800C2A80",
+        "0x00000018": "0x800D3E2C",
+        "0x00016468": "0x27BDFFE8",
+        "0x000164B4": "0x27BDFFE8",
+        "0x0001655C": "0x27BDFFE0",
+        "0x0004A55C": "0x0C027AAB"
+      }
+    }
+  ],
+  "images": [
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "A/AE.",
+          "file_offset": "0x0",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x1B1C4",
+          "sha256": "c680259009fcebeb21c48e087de0f939f4a721829fdd789c5e9dd99b3836c540",
+          "load_addr": "0x800898D0",
+          "entries": [
+            "0x800898E4",
+            "0x80089B28",
+            "0x8008A018"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "supplemental_entries": false,
+      "extents": [
+        {
+          "file": "A/AF.",
+          "file_offset": "0x0",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x5A4C4",
+          "sha256": "b3ab1db87105f9d58d0c2858366e9f2d4b940c60717e0b3cdce6643b3dee6c1b",
+          "load_addr": "0x800898D0",
+          "entries": [
+            "0x8009FD38",
+            "0x8009FD84",
+            "0x8009FE2C",
+            "0x800D3E2C"
+          ]
+        }
+      ],
+      "excluded_ranges": [
+        {
+          "start": "0x800C2454",
+          "end": "0x800CFBE8",
+          "sha256": "92d84869dc75a439258f8bee689b6fa85264354ddb61a61f6492286d739bbcb6",
+          "reason": "A/AF. data block: schema/string tables and pointer tables into the second data block; JAL-shaped data words misread as code roots"
+        },
+        {
+          "start": "0x800D5FE8",
+          "end": "0x800E3D94",
+          "sha256": "0fbd5c953bc39b500e0e1e3bf09ee1ae80a1c21ecaa891f030ac81d688467a75",
+          "reason": "A/AF. tail data block (16-bit tables, schema/strings after the final jr ra at 0x800D5FE0); no code"
+        }
+      ]
+    }
+  ]
+}

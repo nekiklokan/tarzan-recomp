@@ -1,0 +1,40 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Disney's Tarzan",
+  "wikidata": "Q3515891",
+  "system": "PS1",
+  "type": "recomp",
+  "project": "Disney's Tarzan Recompiled",
+  "status": "in-progress",
+  "started": "2026-12-21",
+  "targets": ["Windows"],
+  "toolchain": "Psxrecomp",
+  "approach": "Static recompilation (MIPS R3000A to C) with native runtime; boot executable SCUS_944.56 plus both AE./AF. code overlays statically recompiled via aot/overlays.json",
+  "original": [
+    {
+      "region": "USA",
+      "revision": "Original",
+      "serial": "SCUS-94456",
+      "sha1": "88745d36c18399ef3a7607486342ef42fbbb6321"
+    }
+  ],
+  "maintainers": [
+    { "name": "neck0l", "link": "https://github.com/neck0l" }
+  ],
+  "links": [
+    { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/tarzan-recomp/" },
+    { "label": "Release v0.1.0", "url": "https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.0" }
+  ],
+  "launchers": [
+    { "path": "launcher.json", "in": "repo", "format": "tarzan-recomp-launcher-v1" },
+    { "path": "launcher.json", "in": "release", "format": "tarzan-recomp-launcher-v1" }
+  ],
+  "help": [
+    "Playtesting levels 2-13, bosses, bonus levels and endings",
+    "Verifying in-game memory-card save/load",
+    "Checking audio, music and XA voice mixing by ear",
+    "Reviewing overlay AOT coverage and remaining interpreted targets"
+  ],
+  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "platformer", "disney", "aot-overlays"],
+  "notes": "Public v0.1.0 alpha: USA Original (SCUS-94456) boot EXE statically recompiled (2,006 functions, 1,393 dispatch entries) plus AE./AF. overlays statically recompiled via aot/overlays.json (8,526 guarded variants). Verified: logos, intro/story FMVs, title/options/load menus, Level 1 \"Welcome to the Jungle\" gameplay (run, jump, pickups, climb, pause) on OpenBIOS and SCPH-5501; 99.97% native on the 14,450-frame showcase route. No game files or BIOS included; launcher manifest: launcher.json. Untested: levels 2-13, bosses, bonus levels, endings, combat, save/load, audio by ear; see the tracker."
+}

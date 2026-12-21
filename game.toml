@@ -1,0 +1,55 @@
+# Disney's Tarzan (USA, SCUS-94456) - psxrecomp project configuration.
+# Disc digests are for data Track 01 of the retail USA dump (Redump).
+
+[game]
+name = "Disney's Tarzan"
+id = "SCUS-94456"
+players = 1
+exe = "disc/SCUS_944.56"
+disc = "disc/Tarzan.cue"
+load_address = "0x80010000"
+entry_pc = "0x8002FF0C"
+text_size = "0x0007A000"
+# From SYSTEM.CNF STACK = 801FFF00 (PS-X EXE header s_addr is 0x801FFFF0).
+stack_base = "0x801FFF00"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tarzan.bin"
+cue_name = "Tarzan.cue"
+boot_exe = "SCUS_944.56"
+known_sizes = [559754832]
+known_md5 = [
+  "3e45942404e1f2db4b95ca719bc696c7",
+]
+known_sha1 = [
+  "88745d36c18399ef3a7607486342ef42fbbb6321",
+]
+known_crc32 = [
+  "d3443502",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Disney's Tarzan Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 2
+required_disc_fp = "6f15e2db36d26012b49f539842c3988fb290f04c6e378cf2ff7fa19587ee1075"
