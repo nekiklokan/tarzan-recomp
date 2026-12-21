@@ -1,5 +1,5 @@
 # Disney's Tarzan (USA, SCUS-94456) - psxrecomp project configuration.
-# Disc digests are for data Track 01 of the retail USA dump (Redump).
+# Disc digests are for the whole two-track retail USA .bin (Redump 2393).
 
 [game]
 name = "Disney's Tarzan"
@@ -13,7 +13,8 @@ text_size = "0x0007A000"
 # From SYSTEM.CNF STACK = 801FFF00 (PS-X EXE header s_addr is 0x801FFFF0).
 stack_base = "0x801FFF00"
 
-# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+# Digests cover the whole .bin: data Track 01 plus CD-DA Track 02
+# (13,650 sectors including its 150-frame pregap).
 [prepare_disc]
 out_dir = "disc"
 bin_name = "Tarzan.bin"
