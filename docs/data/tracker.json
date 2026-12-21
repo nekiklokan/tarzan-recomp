@@ -474,8 +474,8 @@
       "RELEASE_MANIFEST.json"
     ],
     "sha256": {
-      "TarzanRecomp-0.1.0-windows-x64.zip": null,
-      "tarzan-recomp-v0.1.0-src.zip": null
+      "TarzanRecomp-0.1.0-windows-x64.zip": "cf840e137387b1109c553460233392bbc605730511d5f74b5725f7fe1692dd9f",
+      "tarzan-recomp-v0.1.0-src.zip": "253e2f20676e9fe47e40c7961ebe6d749ca507f2ef25091f218a6ded98b484ca"
     }
   },
   "checksums": [
@@ -524,18 +524,16 @@
     {
       "item": "Release archive TarzanRecomp-0.1.0-windows-x64.zip",
       "algo": "SHA-256",
-      "value": null,
-      "pending": true,
+      "value": "cf840e137387b1109c553460233392bbc605730511d5f74b5725f7fe1692dd9f",
       "copy": true,
-      "note": "pending final packaging — will be listed in SHA256SUMS.txt on the v0.1.0 release page"
+      "note": "SHA256SUMS.txt on the v0.1.0 release page"
     },
     {
       "item": "Release archive tarzan-recomp-v0.1.0-src.zip",
       "algo": "SHA-256",
-      "value": null,
-      "pending": true,
+      "value": "253e2f20676e9fe47e40c7961ebe6d749ca507f2ef25091f218a6ded98b484ca",
       "copy": true,
-      "note": "pending final packaging — will be listed in SHA256SUMS.txt on the v0.1.0 release page"
+      "note": "SHA256SUMS.txt on the v0.1.0 release page"
     },
     {
       "item": "Release metadata (SHA256SUMS.txt, RELEASE_MANIFEST.json)",
