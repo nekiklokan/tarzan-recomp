@@ -77,7 +77,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "USA Original whole-bin and Track 01 digests, ISO9660 tree (574 files), the 572-entry (LBA, size) resource table, the two code overlays AE./AF. and the SCUS_944.56 PS-X EXE header are checked against the disc. The 2002 Take 2 Rerelease (SLUS-01537) is analysed for comparison only and is not supported."
+      "note": "USA Original whole-bin and Track 01 digests, ISO9660 tree (574 files), the 572-entry (LBA, size) resource table, the two code overlays AE./AF. and the SCUS_944.56 PS-X EXE header are checked against the disc. The 2002 Take-Two Rerelease (SLUS-01537) is analysed for comparison only and is not supported."
     },
     {
       "id": "main_exe",
@@ -104,7 +104,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "Eleven runs (ten with logs, plus frame-only menu_probe) cover title, Options (Sound, Controller, Movies), Load Game (empty), START GAME → story FMV → \"Welcome to the Jungle\" card → Level 1 running, CROSS jumps, UP climbing, pickups and pause/unpause. On the AOT-static build the showcase route (verify_overlays_gameplay, 14,450 frames) runs at 99.972% native and the title route (verify_overlays, 13,000 frames) at 99.980%."
+      "note": "Eleven runs (ten with logs, plus frame-only menu_probe) cover title, Options (Sound, Controller, Movies), Load Game (empty), START GAME → story FMV → \"Welcome to the Jungle\" card → Level 1 running, CROSS jumps, UP climbing, pickups and pause/unpause. On the AOT-static build the showcase route (verify_overlays_gameplay, 14,451 VBlank rows) runs at 99.972% native and the title route (verify_overlays, 13,001 VBlank rows) at 99.980%."
     },
     {
       "id": "scph5501",

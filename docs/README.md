@@ -14,13 +14,13 @@ No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL:
 | `assets/favicon.svg` | Original pixel-leaf favicon (SVG). |
 | `tools/sync_fallback.mjs` | Optional Node helper that refreshes the inline fallback blocks in `index.html` from `data/tracker.json` using the renderers in `app.js`. |
 | `media/*.webp` | Real 960×720 captures from our Windows x64 static recompilation build, converted lossy WebP (quality 84) from `analysis/site_captures/*.png` with no cropping, scaling or compositing. Do not replace with mockups. |
-| `release` data | Release info (`tag v0.1.0`, assets, archive SHA-256) and checksums live in `data/tracker.json` and are rendered by `app.js`. |
+| `release` data | Release info (`tag v0.1.0`, assets, archive SHA-256) lives in `data/tracker.json`; `checksums[]` is rendered by `app.js`, while the Download buttons and archive hashes in `index.html` are static HTML and must match it. |
 
 ## Preview locally
 
 ```powershell
 # Option A: static server (live tracker.json fetch)
-python -m http.server 8765 --bind 127.0.0.1 --directory E:\tarzan_recomp\docs
+python -m http.server 8765 --bind 127.0.0.1 --directory docs
 # open http://127.0.0.1:8765/
 
 # Option B: just open docs\index.html in a browser (file://)
@@ -51,12 +51,15 @@ node docs\tools\sync_fallback.mjs
 
 Always run `sync_fallback.mjs` after any `tracker.json` change before committing, and check `git diff docs/index.html`.
 
-## After the release is packaged
+## Release metadata
 
-1. Put the real SHA-256 values of `TarzanRecomp-0.1.0-windows-x64.zip` and `tarzan-recomp-v0.1.0-src.zip` into the two pending rows of `checksums[]` in `tracker.json` (replace `"value": null` with the hex digest, remove `"pending": true`, set `"copy": true`) and into `release.sha256`. Update the `Release metadata` row note if the manifest adds anything.
-2. If the final verification numbers (native %, frames, run folder names) changed after the last verification run, update `runs[]`, `stats[]`, `milestones[]`, `tracks[]`, `overall.percent`, and the static hero facts + Download card copy in `index.html` (see the project's internal site report for the exact places; it is kept outside the published `docs/` tree).
-3. Run `node docs\tools\sync_fallback.mjs`.
-4. Confirm the release asset filenames in `index.html` (Download buttons) still match the GitHub release:
+`release` and `checksums[]` in `tracker.json` hold the v0.1.0 asset names, archive SHA-256 values and checksum rows. When a release asset changes or a new release is cut:
+
+1. Update `release.tag`, `release.assets`, `release.sha256`, the archive rows in `checksums[]` and `meta.snapshot` in `tracker.json`.
+2. Update the matching static HTML in `index.html`: the hero badge and facts (`#home`), the `og:description` meta tag, and the Download buttons and filenames (`#download`).
+3. If verification numbers changed, update `runs[]`, `stats[]`, `milestones[]`, `tracks[]` and `overall.percent` in `tracker.json`, plus the static verification copy in `index.html`.
+4. Run `node docs\tools\sync_fallback.mjs`.
+5. Confirm the release asset filenames in `index.html` match the GitHub release:
    `TarzanRecomp-0.1.0-windows-x64.zip`, `tarzan-recomp-v0.1.0-src.zip`, `SHA256SUMS.txt`, `RELEASE_MANIFEST.json`.
 
 ## Notes
@@ -65,4 +68,4 @@ Always run `sync_fallback.mjs` after any `tracker.json` change before committing
   (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/neck0l/psxrecomp` and `recomp.fyi`.
 - Only `.webp` and `.svg` images are used; no PNGs are added to `docs/`.
 - `docs/media/*.webp` are real game captures and remain the property of their respective owners; the project is an unofficial fan project.
-- Captures come from `runs/menu_probe`, `runs/title_probe`, `runs/gameplay_moves`, `runs/gameplay_probe1`, `runs/menu_full` and `runs/scph5501_play` (via `analysis/site_captures/`), with input scripts under `analysis/inputs/`; exact provenance (run, frame, SHA-1) is recorded in the project's internal site report.
+- Captures come from `runs/menu_probe`, `runs/title_probe`, `runs/gameplay_moves`, `runs/gameplay_probe1`, `runs/menu_full` and `runs/scph5501_play` (via `analysis/site_captures/`), with input scripts under `analysis/inputs/`; those run folders, scripts and source PNGs are local verification artifacts and are not part of the repository.
