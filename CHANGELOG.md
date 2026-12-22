@@ -1,5 +1,73 @@
 # Changelog
 
+## v0.1.1 - 2026-12-22 (alpha)
+
+Linux x86_64 support, and the Windows x64 build rebuilt and re-verified at
+the same version.
+
+### Added
+
+- Native Linux x86_64 release build of the same static recompilation: GCC
+  12.2, CMake 3.25, Ninja 1.11, glibc 2.36, SDL3 3.4.10 linked in. Built on
+  Debian 12 from the existing pins (`psxrecomp` `80b80138`, `recomp-ui`
+  `6b3e908`); no submodule changes and no source changes to the generated
+  game code.
+- Portable Linux package `TarzanRecomp-0.1.1-linux-x86_64.tar.gz` (ELF
+  `TarzanRecomp`, assets, bundled OpenBIOS, input maps, mod catalog, docs,
+  desktop entry), cut by `tools/package_release.py --platform windows|linux|all`
+  together with the Windows zip and source zip.
+- Linux build-from-source and run instructions in `README.md`,
+  `packaging/release/START_HERE-linux.txt`, and `tools/verify_linux.sh` to
+  reproduce both Linux verification runs from an extracted package.
+- `launcher.json` now records both platform packages; `.recomp.json` lists
+  `Windows` and `Linux` targets and points at the v0.1.1 release.
+
+### Verified on Linux x86_64
+
+Test setup: release tar.gz extracted to a clean folder, Debian 12 container,
+Xvfb 1280x800x24 with Mesa 22.3.6 llvmpipe software OpenGL 4.5 core,
+`LIBGL_ALWAYS_SOFTWARE=1`, `SDL_AUDIODRIVER=dummy`, OpenBIOS, 960x720
+captures.
+
+- Title route (`title_probe.txt`, `runs/verify_title_linux`): exit 0, 13,001
+  VBlank rows, 5,406,724,684 native (99.980%), 1,071,989 interpreted - the
+  same counts as the Windows `verify_overlays` run.
+- Gameplay showcase route (`gameplay_final.txt`, `runs/verify_gameplay_linux`):
+  exit 0, 14,451 VBlank rows, 5,948,804,274 native (99.972%),
+  1,646,727 interpreted - the same counts as the Windows
+  `verify_overlays_gameplay` run.
+- Captured frames show the title menu, story FMV, "Welcome to the Jungle"
+  card and Level 1 gameplay (run, jump, pickups, climb, pause/unpause);
+  3 of 11 title-route frames are byte-identical PNGs to the Windows baseline and the rest differ only by OpenGL rounding (llvmpipe vs AMD driver, at most 21 LSB in a channel); the 9 showcase frames show the same scenes, HUD, positions and pause menu with rounding differences of at most 28 LSB. Both captured WAVs are byte-identical to the Windows baseline.
+- Captured WAVs are non-silent on both routes (see the release report for
+  RMS/peak figures); audio was not checked by ear.
+- Not tested on Linux: hardware GPU rendering, Wayland, non-Debian
+  distributions, SCPH-5501 image (OpenBIOS only), clicking through the
+  launcher.
+
+### Verified on Windows x64
+
+- Release executable rebuilt at 0.1.1 with the existing `cmake-clang-v1`
+  toolchain and the same flags (`SCPH-5501` image, `PSX_SHELLWIN_INTERP=ON`,
+  static overlays: 8,526 variants in 3 files).
+- Re-ran both AOT-static capture routes on the rebuilt executable: title route 13,001 VBlank rows, 5,406,724,684 native (99.980%), 1,071,989 interpreted; showcase route 14,451 VBlank rows, 5,948,804,274 native (99.972%), 1,646,727 interpreted. All 20 captured 960x720 frames and both captured WAVs are byte-identical to the v0.1.0 baseline runs.
+- The Windows zip was extracted to a clean folder and smoke-tested with a
+  clean PATH on both routes; see the release report.
+
+### Other changes since v0.1.0
+
+- Release recipe comments, `game.toml` digest comments and the unused
+  desktop entry were cleaned up in `edbad7d`; a Linux desktop entry now ships
+  in the Linux tar.gz.
+- Site and tracker wording fixes for CHD input and frame counts (`55ef292`),
+  stylesheet cleanup (`c361134`) and a CRLF-safe `sync_fallback.mjs`
+  (`53d6491`).
+- The Windows package is cut by the same `tools/package_release.py` as
+  before, extended for the Linux archive; `SHA256SUMS.txt` now lists three
+  archives. The shared `psxrecomp/tools/package_title_release.py` AppImage
+  packager is not used because it pins OpenBIOS + SCPH-1001 and needs an
+  SCPH-1001 dump, which this project does not ship or use.
+
 ## v0.1.0 - 2026-12-21 (alpha)
 
 First public alpha of **Disney's Tarzan Recompiled**: native Windows x64 static

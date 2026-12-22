@@ -7,7 +7,7 @@
   "project": "Disney's Tarzan Recompiled",
   "status": "in-progress",
   "started": "2026-12-21",
-  "targets": ["Windows"],
+  "targets": ["Windows", "Linux"],
   "toolchain": "Psxrecomp",
   "approach": "Static recompilation (MIPS R3000A to C) with native runtime; boot executable SCUS_944.56 plus both AE./AF. code overlays statically recompiled via aot/overlays.json",
   "original": [
@@ -23,7 +23,7 @@
   ],
   "links": [
     { "label": "Coverage & progress tracker", "url": "https://neck0l.github.io/tarzan-recomp/" },
-    { "label": "Release v0.1.0", "url": "https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.0" }
+    { "label": "Release v0.1.1", "url": "https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.1" }
   ],
   "launchers": [
     { "path": "launcher.json", "in": "repo", "format": "tarzan-recomp-launcher-v1" },
@@ -35,6 +35,6 @@
     "Checking audio, music and XA voice mixing by ear",
     "Reviewing overlay AOT coverage and remaining interpreted targets"
   ],
-  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "platformer", "disney", "aot-overlays"],
-  "notes": "Public v0.1.0 alpha: USA Original (SCUS-94456) boot EXE statically recompiled (2,006 functions, 1,393 dispatch entries) plus AE./AF. overlays statically recompiled via aot/overlays.json (8,526 guarded variants). Verified: logos, intro/story FMVs, title/options/load menus, Level 1 \"Welcome to the Jungle\" gameplay (run, jump, pickups, climb, pause) on OpenBIOS and SCPH-5501; 99.97% native on the 14,450-frame showcase route. No game files or BIOS included; launcher manifest: launcher.json. Untested: levels 2-13, bosses, bonus levels, endings, combat, save/load, audio by ear; see the tracker."
+  "tags": ["ps1", "static-recompilation", "psxrecomp", "windows", "linux", "platformer", "disney", "aot-overlays"],
+  "notes": "v0.1.1 alpha: USA Original (SCUS-94456) boot EXE and AE./AF. overlays statically recompiled (2,006 functions, 1,393 dispatch entries, 8,526 guarded overlay variants via aot/overlays.json). Verified on Windows x64 and Linux x86_64: logos, FMVs, title/options/load menus, Level 1 \"Welcome to the Jungle\" gameplay (run, jump, pickups, climb, pause); 99.97% native on 14,450 frames. Linux: Xvfb + llvmpipe software OpenGL, hardware GPU untested. No game files or BIOS; launcher manifest: launcher.json. Untested: levels 2-13, bosses, bonus levels, endings, combat, save/load, audio by ear; see tracker."
 }

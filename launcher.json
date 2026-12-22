@@ -1,7 +1,7 @@
 {
   "schema": "tarzan-recomp-launcher-v1",
   "project": "Disney's Tarzan Recompiled",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "game": {
     "title": "Disney's Tarzan",
     "serial": "SCUS-94456",
@@ -12,8 +12,22 @@
   "executable": {
     "name": "TarzanRecomp.exe",
     "platform": "windows-x64",
-    "release_package": "TarzanRecomp-0.1.0-windows-x64.zip",
+    "release_package": "TarzanRecomp-0.1.1-windows-x64.zip",
     "source_build_output": "build/release/TarzanRecomp.exe"
+  },
+  "platforms": {
+    "windows-x64": {
+      "executable": "TarzanRecomp.exe",
+      "release_package": "TarzanRecomp-0.1.1-windows-x64.zip",
+      "source_build_output": "build/release/TarzanRecomp.exe",
+      "requirements": "Windows x64, OpenGL 3.3"
+    },
+    "linux-x86_64": {
+      "executable": "TarzanRecomp",
+      "release_package": "TarzanRecomp-0.1.1-linux-x86_64.tar.gz",
+      "source_build_output": "build/release/TarzanRecomp",
+      "requirements": "x86_64 Linux, glibc 2.36+, OpenGL 3.3 (X11 or Wayland session), SDL3 audio; verified on Debian 12 under Xvfb + Mesa llvmpipe (software OpenGL), hardware GPU untested"
+    }
   },
   "disc": {
     "required": true,
@@ -58,7 +72,7 @@
       "bundled": true,
       "path": "bios/openbios.bin",
       "license": "MIT (PCSX-Redux, recompiled by psxrecomp)",
-      "verified_route": "cold boot through SCEA/Disney Interactive/Eurocom logos and opening FMV, title menu, Options and Load Game screens, story FMV, 'Welcome to the Jungle' card and Level 1 gameplay (run, jump, pickups, climb, pause/unpause)"
+      "verified_route": "cold boot through SCEA/Disney Interactive/Eurocom logos and opening FMV, title menu, Options and Load Game screens, story FMV, 'Welcome to the Jungle' card and Level 1 gameplay (run, jump, pickups, climb, pause/unpause) on Windows x64 and Linux x86_64 (Linux runs under Xvfb + Mesa llvmpipe software OpenGL)"
     },
     {
       "name": "SCPH-5501",
@@ -68,11 +82,11 @@
       "region": "USA v3.0",
       "md5": "490f666e1afb15b7362b406ed1cea246",
       "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
-      "note": "Optional SCPH-5501 image linked into the release executable; supply your own dump with --bios. Verified through the same route (runtime logs image=SCPH-5501, bios_backend=HLE (LLE fallback), shell skipped)."
+      "note": "Optional SCPH-5501 image linked into the release executable; supply your own dump with --bios. Verified through the same route on Windows x64 (runtime logs image=SCPH-5501, bios_backend=HLE (LLE fallback), shell skipped). The Linux x86_64 verification runs used the bundled OpenBIOS."
     }
   ],
   "one_time_prepare": {
-    "needed_for": "source builds only (the Windows release zip is already built)",
+    "needed_for": "source builds only (the Windows zip and Linux tar.gz are already built)",
     "cwd": "repository root",
     "command": [
       "python", "psxrecomp/tools/title.py", "build",
@@ -81,8 +95,8 @@
       "--cmake-arg=-DPSXRECOMP_BIOS_SCPH5501_IMAGE=<scph5501.bin>",
       "--cmake-arg=-DPSX_SHELLWIN_INTERP=ON"
     ],
-    "outputs": ["build/release/TarzanRecomp.exe"],
-    "note": "Regenerates the game C from your own disc and builds the OpenBIOS + SCPH-5501 image backends. title.toml [build] static_overlays enables the AE./AF. static overlay AOT pipeline from aot/overlays.json; when off, or for uncovered/runtime-patched overlay code, the runtime interpreter is used. Run from a shell (no window opens)."
+    "outputs": ["build/release/TarzanRecomp.exe on Windows", "build/release/TarzanRecomp on Linux"],
+    "note": "Regenerates the game C from your own disc and builds the OpenBIOS + SCPH-5501 image backends. title.toml [build] static_overlays enables the AE./AF. static overlay AOT pipeline from aot/overlays.json; when off, or for uncovered/runtime-patched overlay code, the runtime interpreter is used. On Linux use system GCC 12+, CMake, Ninja and the SDL3 build dependencies (see README.md); no PSXRECOMP_TOOLCHAIN_DIR is needed. Run from a shell (no window opens)."
   },
   "run": {
     "cwd": "package root (or repository root for source builds with game.toml and bios/ beside the exe)",
@@ -96,6 +110,18 @@
     ],
     "interactive_launcher": "Run TarzanRecomp.exe with no arguments and choose the disc image (CUE/BIN, and optional SCPH-5501 dump) in the launcher window."
   },
+  "linux_run": {
+    "cwd": "extracted TarzanRecomp-0.1.1-linux-x86_64 folder",
+    "command": [
+      "./TarzanRecomp", "--no-launcher", "--game", "game.toml",
+      "--disc", "<Tarzan.cue>", "--bios", "bios/openbios.bin"
+    ],
+    "retail_bios_command": [
+      "./TarzanRecomp", "--no-launcher", "--game", "game.toml",
+      "--disc", "<Tarzan.cue>", "--bios", "<scph5501.bin>"
+    ],
+    "interactive_launcher": "Run ./TarzanRecomp with no arguments and choose the disc image (CUE/BIN, and optional SCPH-5501 dump) in the launcher window."
+  },
   "saves": {
     "memory_card_directory": "saves",
     "relative_to": "executable directory (game.toml memcard_dir)"
@@ -107,11 +133,12 @@
   },
   "updates": {
     "self_update": false,
-    "note": "Manual updates: download a newer release zip, keep your saves/ and settings.toml."
+    "note": "Manual updates: download a newer release archive, keep your saves/ and settings.toml."
   },
   "requirements": {
-    "os": "Windows x64",
+    "os": "Windows x64 for the Windows zip; x86_64 Linux with glibc 2.36+ for the Linux tar.gz",
     "graphics": "OpenGL 3.3",
-    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"]
+    "runtime_dlls_in_package": ["libc++.dll", "libunwind.dll", "libwinpthread-1.dll"],
+    "linux_note": "The Linux executable dynamically links system libraries (glibc 2.36, libstdc++ 12, libOpenGL/libGLX, libfreetype, libharfbuzz, libz, libpng, libbrotlidec, libglib-2.0, libgraphite2, libpcre2-8); SDL3 is built in. Verified on Debian 12 under Xvfb + Mesa llvmpipe software OpenGL; hardware GPU and non-Debian distributions were not tested."
   }
 }
