@@ -14,7 +14,7 @@ No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL:
 | `assets/favicon.svg` | Original pixel-leaf favicon (SVG). |
 | `tools/sync_fallback.mjs` | Optional Node helper that refreshes the inline fallback blocks in `index.html` from `data/tracker.json` using the renderers in `app.js`. |
 | `media/*.webp` | Real 960×720 captures from our Windows x64 static recompilation build, converted lossy WebP (quality 84) from `analysis/site_captures/*.png` with no cropping, scaling or compositing. Do not replace with mockups. |
-| `release` data | Release info (`tag v0.1.0`, assets, archive SHA-256) lives in `data/tracker.json`; `checksums[]` is rendered by `app.js`, while the Download buttons and archive hashes in `index.html` are static HTML and must match it. |
+| `release` data | Release info (`tag v0.1.1`, assets, archive SHA-256) lives in `data/tracker.json`; `checksums[]` is rendered by `app.js`, while the Download buttons and archive hashes in `index.html` are static HTML and must match it. |
 
 ## Preview locally
 
@@ -53,19 +53,20 @@ Always run `sync_fallback.mjs` after any `tracker.json` change before committing
 
 ## Release metadata
 
-`release` and `checksums[]` in `tracker.json` hold the v0.1.0 asset names, archive SHA-256 values and checksum rows. When a release asset changes or a new release is cut:
+`release` and `checksums[]` in `tracker.json` hold the v0.1.1 asset names (Windows x64 zip, Linux x86_64 tar.gz, source zip), archive SHA-256 values and checksum rows. When a release asset changes or a new release is cut:
 
 1. Update `release.tag`, `release.assets`, `release.sha256`, the archive rows in `checksums[]` and `meta.snapshot` in `tracker.json`.
 2. Update the matching static HTML in `index.html`: the hero badge and facts (`#home`), the `og:description` meta tag, and the Download buttons and filenames (`#download`).
 3. If verification numbers changed, update `runs[]`, `stats[]`, `milestones[]`, `tracks[]` and `overall.percent` in `tracker.json`, plus the static verification copy in `index.html`.
 4. Run `node docs\tools\sync_fallback.mjs`.
 5. Confirm the release asset filenames in `index.html` match the GitHub release:
-   `TarzanRecomp-0.1.0-windows-x64.zip`, `tarzan-recomp-v0.1.0-src.zip`, `SHA256SUMS.txt`, `RELEASE_MANIFEST.json`.
+   `TarzanRecomp-0.1.1-windows-x64.zip`, `TarzanRecomp-0.1.1-linux-x86_64.tar.gz`, `tarzan-recomp-v0.1.1-src.zip`, `SHA256SUMS.txt`, `RELEASE_MANIFEST.json`.
+6. For a release with Linux verification runs, add the Linux rows to `runs[]` (dir `runs/verify_title_linux` / `runs/verify_gameplay_linux`, note the Xvfb + Mesa llvmpipe software OpenGL setup) and a `linux_build` milestone; the site copy should state that hardware GPU rendering is untested.
 
 ## Notes
 
 - External links point at `github.com/neck0l/tarzan-recomp` (repo, releases, release assets), `neck0l.github.io/tarzan-recomp/`
   (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/neck0l/psxrecomp` and `recomp.fyi`.
 - Only `.webp` and `.svg` images are used; no PNGs are added to `docs/`.
-- `docs/media/*.webp` are real game captures and remain the property of their respective owners; the project is an unofficial fan project.
+- `docs/media/*.webp` are real game captures from the Windows x64 build and remain the property of their respective owners; the project is an unofficial fan project. The Linux x86_64 verification captures live outside the repo (release report) and are not embedded on the page.
 - Captures come from `runs/menu_probe`, `runs/title_probe`, `runs/gameplay_moves`, `runs/gameplay_probe1`, `runs/menu_full` and `runs/scph5501_play` (via `analysis/site_captures/`), with input scripts under `analysis/inputs/`; those run folders, scripts and source PNGs are local verification artifacts and are not part of the repository.

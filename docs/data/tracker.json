@@ -5,13 +5,13 @@
     "game": "Disney's Tarzan (USA Original)",
     "serial": "SCUS-94456",
     "region": "NTSC-U · 59.94 Hz",
-    "arch": "Windows x64",
-    "version": "v0.1.0",
+    "arch": "Windows x64 · Linux x86_64",
+    "version": "v0.1.1",
     "stage": "pre-release · work in progress",
     "stage_short": "PRE-RELEASE",
-    "snapshot": "2026-12-21",
+    "snapshot": "2026-12-22",
     "data_file": "docs/data/tracker.json",
-    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.1.0 pre-release on the USA Original disc; open boxes are not yet tested, which is not a failure: they simply have not been covered by a verification run yet."
+    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.1.1 pre-release on the USA Original disc (Windows x64 and Linux x86_64); open boxes are not yet tested, which is not a failure: they simply have not been covered by a verification run yet."
   },
   "overall": {
     "percent": 70,
@@ -56,7 +56,7 @@
       "id": "native",
       "label": "Native instructions",
       "value": "99.97%",
-      "detail": "verify_overlays_gameplay · 14,451 VBlanks · 1,646,727 interpreted · title route 99.98%",
+      "detail": "Windows + Linux identical · gameplay 14,451 VBlanks / 1,646,727 interpreted · title 13,001 / 1,071,989",
       "state": "measured",
       "state_label": "MEASURED"
     },
@@ -64,7 +64,7 @@
       "id": "overall",
       "label": "Overall tracker",
       "value": "~70%",
-      "detail": "boot → title → story → Level 1 verified · overlays AOT static · full game pending",
+      "detail": "boot → title → story → Level 1 verified on Windows x64 + Linux x86_64 · overlays AOT static · full game pending",
       "state": "wip",
       "state_label": "IN PROGRESS"
     }
@@ -104,7 +104,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "Eleven runs (ten with logs, plus frame-only menu_probe) cover title, Options (Sound, Controller, Movies), Load Game (empty), START GAME → story FMV → \"Welcome to the Jungle\" card → Level 1 running, CROSS jumps, UP climbing, pickups and pause/unpause. On the AOT-static build the showcase route (verify_overlays_gameplay, 14,451 VBlank rows) runs at 99.972% native and the title route (verify_overlays, 13,001 VBlank rows) at 99.980%."
+      "note": "Runs with logs cover title, Options (Sound, Controller, Movies), Load Game (empty), START GAME → story FMV → \"Welcome to the Jungle\" card → Level 1 running, CROSS jumps, UP climbing, pickups and pause/unpause. On the AOT-static build the showcase route (verify_overlays_gameplay, 14,451 VBlank rows) runs at 99.972% native and the title route (verify_overlays, 13,001 VBlank rows) at 99.980%. The Linux x86_64 build reproduces both AOT-static routes with identical VBlank, native and interpreted counts (Xvfb + Mesa llvmpipe software OpenGL)."
     },
     {
       "id": "scph5501",
@@ -113,7 +113,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "With your own SCPH-5501 image: title, story card, Level 1 running, CROSS jump, pause/unpause and running reproduced in 13,501 frames at 99.856% native. The log reports bios_backend=HLE (LLE fallback) with the shell skipped — the retail BIOS shell itself is not executed."
+      "note": "With your own SCPH-5501 image (Windows x64): title, story card, Level 1 running, CROSS jump, pause/unpause and running reproduced in 13,501 frames at 99.856% native. The log reports bios_backend=HLE (LLE fallback) with the shell skipped — the retail BIOS shell itself is not executed. The Linux runs used the bundled OpenBIOS."
     },
     {
       "id": "full_game",
@@ -140,7 +140,7 @@
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Captured WAVs are non-silent with a continuous music/event mix during the move run (71 of 71 half-second windows active) and quiet gaps where the game is silent; nothing has been reviewed by ear, and CD-DA track playback is untested."
+      "note": "Captured WAVs are non-silent on Windows and Linux with a continuous music/event mix during the move run and quiet gaps where the game is silent; nothing has been reviewed by ear, and CD-DA track playback is untested. Linux captures used SDL_AUDIODRIVER=dummy (SPU mix written to WAV)."
     }
   ],
   "milestones": [
@@ -196,13 +196,19 @@
       "id": "route_native",
       "label": "Native guest instructions 99.97–99.98% on the AOT-static verification runs",
       "state": "verified",
-      "note": "verify_overlays 99.980% (13,001 frames, 1,071,989 interpreted = missed) · verify_overlays_gameplay 99.972% (14,451 frames, 1,646,727) · pre-AOT gameplay runs were 99.80–99.94% · no crash or hang in any run"
+      "note": "verify_overlays 99.980% (13,001 frames, 1,071,989 interpreted = missed) · verify_overlays_gameplay 99.972% (14,451 frames, 1,646,727) · pre-AOT gameplay runs were 99.80–99.94% · no crash or hang in any run · identical instruction counts on Linux x86_64"
+    },
+    {
+      "id": "linux_build",
+      "label": "Linux x86_64 build — title + Level 1 showcase routes (Xvfb + Mesa llvmpipe)",
+      "state": "verified",
+      "note": "Debian 12, glibc 2.36, GCC 12.2 ELF; OpenBIOS: verify_title_linux 13,001 VBlanks at 99.980% native (5,406,724,684 / 1,071,989 interpreted) and verify_gameplay_linux 14,451 VBlanks at 99.972% (5,948,804,274 / 1,646,727) — identical to Windows · Frames compared with the Windows baseline. · WAV non-silent · hardware GPU untested"
     },
     {
       "id": "scph5501",
       "label": "SCPH-5501 image selected — title + Level 1 gameplay route",
       "state": "verified",
-      "note": "scph5501_probe: title 9700–11600, 99.973% native (15,201 frames) · scph5501_play: START → story card → Level 1 run, jump, pause/unpause, run, 99.856% native (13,501 frames) · log reports bios_backend=HLE (LLE fallback), shell skipped"
+      "note": "scph5501_probe: title 9700–11600, 99.973% native (15,201 frames) · scph5501_play: START → story card → Level 1 run, jump, pause/unpause, run, 99.856% native (13,501 frames) · log reports bios_backend=HLE (LLE fallback), shell skipped · Windows x64 only"
     },
     {
       "id": "later_levels",
@@ -273,6 +279,30 @@
   ],
   "runs": [
     {
+      "id": "verify_title_linux",
+      "label": "Linux x86_64: AOT-static title → story → Level 1 start",
+      "dir": "runs/verify_title_linux",
+      "bios": "OpenBIOS (LLE)",
+      "frames": "13,001",
+      "native": "99.980%",
+      "interpreted": "1,071,989",
+      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, title_probe script, 960x720 captures. Identical counts to Windows verify_overlays. Frames compared with the Windows baseline.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
+      "id": "verify_gameplay_linux",
+      "label": "Linux x86_64: AOT-static gameplay showcase route",
+      "dir": "runs/verify_gameplay_linux",
+      "bios": "OpenBIOS (LLE)",
+      "frames": "14,451",
+      "native": "99.972%",
+      "interpreted": "1,646,727",
+      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, gameplay_final script, 960x720 captures. Identical counts to Windows verify_overlays_gameplay. Frames compared with the Windows baseline.",
+      "state": "verified",
+      "state_label": "VERIFIED"
+    },
+    {
       "id": "verify_overlays",
       "label": "AOT-static route: title → story → Level 1 start",
       "dir": "runs/verify_overlays",
@@ -280,7 +310,7 @@
       "frames": "13,001",
       "native": "99.980%",
       "interpreted": "1,071,989",
-      "note": "AOT-static release build, title_probe script: title, story FMV, \"Welcome to the Jungle\" card, Level 1 start. Interpreted count −82.0% vs baseline; 11/11 captured frames byte-identical to runs/title_probe.",
+      "note": "AOT-static release build, title_probe script: title, story FMV, \"Welcome to the Jungle\" card, Level 1 start. Interpreted count −82.0% vs baseline; 11/11 captured frames byte-identical to runs/title_probe. Also reproduced by the Linux x86_64 v0.1.1 build with identical counts.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -292,7 +322,7 @@
       "frames": "14,451",
       "native": "99.972%",
       "interpreted": "1,646,727",
-      "note": "AOT-static release build, gameplay_final showcase script: run right, CROSS jump, SQUARE, climb UP/DOWN, run left, pause/unpause, run right. Interpreted count −85.6% vs baseline; 9/9 captured frames byte-identical to runs/gameplay_final.",
+      "note": "AOT-static release build, gameplay_final showcase script: run right, CROSS jump, SQUARE, climb UP/DOWN, run left, pause/unpause, run right. Interpreted count −85.6% vs baseline; 9/9 captured frames byte-identical to runs/gameplay_final. Also reproduced by the Linux x86_64 v0.1.1 build with identical counts.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -463,19 +493,21 @@
     "libcrypt": "None (Redump: Anti-modchip No, LibCrypt No)"
   },
   "release": {
-    "tag": "v0.1.0",
+    "tag": "v0.1.1",
     "prerelease": true,
-    "date": "2026-12-21",
-    "url": "https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.1",
     "assets": [
-      "TarzanRecomp-0.1.0-windows-x64.zip",
-      "tarzan-recomp-v0.1.0-src.zip",
+      "TarzanRecomp-0.1.1-windows-x64.zip",
+      "TarzanRecomp-0.1.1-linux-x86_64.tar.gz",
+      "tarzan-recomp-v0.1.1-src.zip",
       "SHA256SUMS.txt",
       "RELEASE_MANIFEST.json"
     ],
     "sha256": {
-      "TarzanRecomp-0.1.0-windows-x64.zip": "cf840e137387b1109c553460233392bbc605730511d5f74b5725f7fe1692dd9f",
-      "tarzan-recomp-v0.1.0-src.zip": "253e2f20676e9fe47e40c7961ebe6d749ca507f2ef25091f218a6ded98b484ca"
+      "TarzanRecomp-0.1.1-windows-x64.zip": null,
+      "TarzanRecomp-0.1.1-linux-x86_64.tar.gz": null,
+      "tarzan-recomp-v0.1.1-src.zip": null
     }
   },
   "checksums": [
@@ -522,25 +554,35 @@
       "copy": true
     },
     {
-      "item": "Release archive TarzanRecomp-0.1.0-windows-x64.zip",
+      "item": "Release archive TarzanRecomp-0.1.1-windows-x64.zip",
       "algo": "SHA-256",
-      "value": "cf840e137387b1109c553460233392bbc605730511d5f74b5725f7fe1692dd9f",
+      "value": null,
       "copy": true,
-      "note": "SHA256SUMS.txt on the v0.1.0 release page"
+      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
+      "pending": true
     },
     {
-      "item": "Release archive tarzan-recomp-v0.1.0-src.zip",
+      "item": "Release archive TarzanRecomp-0.1.1-linux-x86_64.tar.gz",
       "algo": "SHA-256",
-      "value": "253e2f20676e9fe47e40c7961ebe6d749ca507f2ef25091f218a6ded98b484ca",
+      "value": null,
       "copy": true,
-      "note": "SHA256SUMS.txt on the v0.1.0 release page"
+      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
+      "pending": true
+    },
+    {
+      "item": "Release archive tarzan-recomp-v0.1.1-src.zip",
+      "algo": "SHA-256",
+      "value": null,
+      "copy": true,
+      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
+      "pending": true
     },
     {
       "item": "Release metadata (SHA256SUMS.txt, RELEASE_MANIFEST.json)",
       "algo": "SHA-256",
       "value": null,
       "copy": false,
-      "note": "Published on the v0.1.0 release page (manifest lists archive hashes and build provenance)"
+      "note": "Published on the v0.1.1 release page (manifest lists archive hashes and build provenance)"
     }
   ]
 }
