@@ -202,7 +202,7 @@
       "id": "linux_build",
       "label": "Linux x86_64 build — title + Level 1 showcase routes (Xvfb + Mesa llvmpipe)",
       "state": "verified",
-      "note": "Debian 12, glibc 2.36, GCC 12.2 ELF; OpenBIOS: verify_title_linux 13,001 VBlanks at 99.980% native (5,406,724,684 / 1,071,989 interpreted) and verify_gameplay_linux 14,451 VBlanks at 99.972% (5,948,804,274 / 1,646,727) — identical to Windows · Frames compared with the Windows baseline. · WAV non-silent · hardware GPU untested"
+      "note": "Debian 12, glibc 2.36, GCC 12.2 ELF; OpenBIOS: verify_title_linux 13,001 VBlanks at 99.980% native (5,406,724,684 / 1,071,989 interpreted) and verify_gameplay_linux 14,451 VBlanks at 99.972% (5,948,804,274 / 1,646,727) — identical to Windows · Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical. · WAV non-silent · hardware GPU untested"
     },
     {
       "id": "scph5501",
@@ -286,7 +286,7 @@
       "frames": "13,001",
       "native": "99.980%",
       "interpreted": "1,071,989",
-      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, title_probe script, 960x720 captures. Identical counts to Windows verify_overlays. Frames compared with the Windows baseline.",
+      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, title_probe script, 960x720 captures. Identical counts to Windows verify_overlays. Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -298,7 +298,7 @@
       "frames": "14,451",
       "native": "99.972%",
       "interpreted": "1,646,727",
-      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, gameplay_final script, 960x720 captures. Identical counts to Windows verify_overlays_gameplay. Frames compared with the Windows baseline.",
+      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, gameplay_final script, 960x720 captures. Identical counts to Windows verify_overlays_gameplay. Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -505,9 +505,9 @@
       "RELEASE_MANIFEST.json"
     ],
     "sha256": {
-      "TarzanRecomp-0.1.1-windows-x64.zip": null,
-      "TarzanRecomp-0.1.1-linux-x86_64.tar.gz": null,
-      "tarzan-recomp-v0.1.1-src.zip": null
+      "TarzanRecomp-0.1.1-windows-x64.zip": "f37db5db904a2c3dd31021275d7ea9159f2dabba74b731148a8617e87b32f6e3",
+      "TarzanRecomp-0.1.1-linux-x86_64.tar.gz": "f9f53132186d2134fa296944210e7cc1bb61e084859b86424e80ce1333941818",
+      "tarzan-recomp-v0.1.1-src.zip": "3a53bbd5f8b11c3b489e7d74e3cf36047021d0d2fa166a6ccc103e6249b65d09"
     }
   },
   "checksums": [
@@ -556,26 +556,23 @@
     {
       "item": "Release archive TarzanRecomp-0.1.1-windows-x64.zip",
       "algo": "SHA-256",
-      "value": null,
+      "value": "f37db5db904a2c3dd31021275d7ea9159f2dabba74b731148a8617e87b32f6e3",
       "copy": true,
-      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
-      "pending": true
+      "note": "SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release archive TarzanRecomp-0.1.1-linux-x86_64.tar.gz",
       "algo": "SHA-256",
-      "value": null,
+      "value": "f9f53132186d2134fa296944210e7cc1bb61e084859b86424e80ce1333941818",
       "copy": true,
-      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
-      "pending": true
+      "note": "SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release archive tarzan-recomp-v0.1.1-src.zip",
       "algo": "SHA-256",
-      "value": null,
+      "value": "3a53bbd5f8b11c3b489e7d74e3cf36047021d0d2fa166a6ccc103e6249b65d09",
       "copy": true,
-      "note": "Pending final packaging — listed in SHA256SUMS.txt on the v0.1.1 release page",
-      "pending": true
+      "note": "SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release metadata (SHA256SUMS.txt, RELEASE_MANIFEST.json)",
