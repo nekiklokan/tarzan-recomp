@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Disney's Tarzan Recompiled
+Comment=Native static recompilation of Disney's Tarzan (PS1, USA Original)
+Exec=sh -c 'cd "$(dirname "$0")" && exec ./TarzanRecomp' %k
+Icon=tarzan-recomp
+Terminal=false
+Categories=Game;

@@ -1,0 +1,73 @@
+Disney's Tarzan Recompiled @VERSION@ - Linux x86_64
+==================================================
+
+Extract the archive, open a terminal in the extracted folder and run:
+
+  ./TarzanRecomp
+
+The launcher asks for your disc image. Command line, without the launcher:
+
+  ./TarzanRecomp --no-launcher --game game.toml --disc /path/to/Tarzan.cue --bios bios/openbios.bin
+
+This package contains NO game disc image, NO retail BIOS image and NO
+generated game code. You need your own legal dump of Disney's Tarzan
+(USA Original, SCUS-94456) as a .cue + .bin pair. The disc has two tracks
+stored in one .bin: Track 01 Mode 2/2352 data (224,341 sectors) and Track 02
+CD-DA audio (13,650 sectors, including its 150-frame pregap); 559,754,832
+bytes in total (237,991 sectors). Convert .chd dumps to CUE/BIN first (for
+example chdman extractcd).
+  Whole-file SHA-1: 88745d36c18399ef3a7607486342ef42fbbb6321
+  Whole-file MD5:   3e45942404e1f2db4b95ca719bc696c7
+  Track 01 SHA-1:   148e142b75349cf6b10c4973272c7491bc8ff0a3
+The USA Rerelease (SLUS-01537) and PAL/JP discs are not supported.
+
+BIOS: the bundled OpenBIOS (bios/openbios.bin, MIT) runs the verified route.
+Optionally pass your own SCPH-5501 (USA v3.0) dump with
+--bios /path/to/scph5501.bin (MD5 490f666e1afb15b7362b406ed1cea246); the
+runtime then logs HLE BIOS with the shell skipped. The Linux verification
+runs used OpenBIOS.
+
+Settings, memory cards and saves are written next to the executable
+(settings.toml and saves/), so the extracted folder must stay writable.
+Keyboard and gamepad mappings can be changed in the launcher; input.ini and
+keybinds.ini hold the defaults.
+
+Requirements:
+  * x86_64 Linux with glibc 2.36 or newer (built on Debian 12; expected to
+    run on Debian 12/13, Ubuntu 23.04+, SteamOS 3 and newer). Other
+    distributions and older glibc were not tested.
+  * OpenGL 3.3 capable driver (libOpenGL / libGLX) and an X11 or Wayland
+    session for the window; SDL3 3.4.10 is built in.
+  * System libraries: libc, libstdc++ (GCC 12), libm, libgcc_s, libz,
+    libfreetype, libharfbuzz, libpng16, libbrotlidec, libglib-2.0,
+    libgraphite2, libpcre2-8, libOpenGL, libGLdispatch (and their usual
+    transitive dependencies). Run "ldd ./TarzanRecomp" to list them.
+  * Audio output through SDL3 (PulseAudio/PipeWire/ALSA).
+  * Not tested: hardware GPU rendering (verification used Xvfb with Mesa
+    llvmpipe software OpenGL 4.5), Wayland sessions, non-Debian
+    distributions, clicking through the launcher, SCPH-5501 on Linux.
+
+Verified in @VERSION@ on Linux x86_64 (Debian 12, Xvfb + Mesa llvmpipe
+software OpenGL, OpenBIOS, same input scripts as the Windows verification,
+960x720 captures, OpenBIOS + scph5501.bin backends linked):
+  * title route: 13,001 VBlank rows, 5,406,724,684 native (99.980%),
+    1,071,989 interpreted - same counts as the Windows run
+  * gameplay showcase route: 14,451 VBlank rows, 5,948,804,274 native
+    (99.972%), 1,646,727 interpreted - same counts as the Windows run
+  * screenshots show the title menu, story FMV, "Welcome to the Jungle"
+    card and Level 1 gameplay (run, jump, pickups, climb, pause/unpause);
+    captured WAVs are non-silent. The remaining frames differ only by OpenGL rounding between Mesa llvmpipe and the AMD driver in the Windows baseline (at most 21/255 on title-route 3D pixels, 28/255 on the showcase route, under 0.01% of pixels by more than 8), and both captured WAVs are byte-identical to the Windows runs.
+
+Verified route: cold boot through the SCEA/Disney/Eurocom logos and opening
+FMV, title menu, Options/Load Game screens, story FMV and "Welcome to the
+Jungle" card, and Level 1 gameplay (run, jump, pickups, climb,
+pause/unpause). Untested: levels 2-13, bosses, bonus levels, endings,
+combat, in-game memory-card save/load and audio by ear.
+
+Optional desktop entry: TarzanRecomp.desktop and tarzan-recomp.png are in
+this folder. Copy TarzanRecomp.desktop to ~/.local/share/applications/ and
+set Icon= to the absolute path of tarzan-recomp.png if you want a menu
+shortcut.
+
+Status: @VERSION@ alpha. See README.md, CHANGELOG.md and the online tracker:
+https://neck0l.github.io/tarzan-recomp/

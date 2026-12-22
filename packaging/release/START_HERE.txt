@@ -30,11 +30,13 @@ skip the story FMV and jump, Square action pose, Circle crouch, Up to climb
 the foreground tree trunk, Triangle to go back in menus, Start to confirm
 at the title and to pause/unpause in gameplay.
 
-Status: v0.1.0 alpha. Verified: cold boot through the SCEA/Disney/Eurocom
-logos and opening FMV, title menu, Options/Load Game screens, story FMV and
-"Welcome to the Jungle" card, and Level 1 gameplay (run, jump, pickups,
-climb, pause/unpause). Untested: levels 2-13, bosses, bonus levels, endings,
-combat, in-game memory-card save/load and audio by ear. With --bios
+Status: @VERSION@ alpha, Windows x64 build. The same release also ships a
+Linux x86_64 build (TarzanRecomp-@VERSION@-linux-x86_64.tar.gz). Verified:
+cold boot through the SCEA/Disney/Eurocom logos and opening FMV, title
+menu, Options/Load Game screens, story FMV and "Welcome to the Jungle" card,
+and Level 1 gameplay (run, jump, pickups, climb, pause/unpause) on both
+Windows x64 and Linux x86_64. Untested: levels 2-13, bosses, bonus levels,
+endings, combat, in-game memory-card save/load and audio by ear. With --bios
 scph5501.bin the runtime logs HLE BIOS with the shell skipped.
 See README.md, CHANGELOG.md and the online tracker:
 https://neck0l.github.io/tarzan-recomp/

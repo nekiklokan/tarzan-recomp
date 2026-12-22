@@ -1,8 +1,9 @@
 # Release recipe for Disney's Tarzan Recompiled (schema 1).
 # The shared packager (psxrecomp/tools/package_title_release.py) pins the
-# OpenBIOS + SCPH-1001 retail backends; this title links OpenBIOS + SCPH-5501
-# (USA v3.0) instead. Packages are cut with tools/package_release.py after
-# title.py build --mode release.
+# OpenBIOS + SCPH-1001 retail backends and requires an SCPH-1001 dump; this
+# title links OpenBIOS + SCPH-5501 (USA v3.0) instead. Windows zip, Linux
+# tar.gz and source zip are cut with tools/package_release.py
+# (--platform windows|linux|all) after title.py build --mode release.
 schema = 1
 
 [product]
