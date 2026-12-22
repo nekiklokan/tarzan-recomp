@@ -73,7 +73,7 @@ captures.
 First public alpha of **Disney's Tarzan Recompiled**: native Windows x64 static
 recompilation of *Disney's Tarzan* (PS1, USA Original, `SCUS-94456`) built on
 [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) (fork
-[neck0l/psxrecomp](https://github.com/neck0l/psxrecomp), branch
+[nekiklokan/psxrecomp](https://github.com/nekiklokan/psxrecomp), branch
 `chickenrun-cd-dma`, commit `80b80138`) and
 [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) (`6b3e908`).
 

@@ -70,4 +70,4 @@ set Icon= to the absolute path of tarzan-recomp.png if you want a menu
 shortcut.
 
 Status: @VERSION@ alpha. See README.md, CHANGELOG.md and the online tracker:
-https://neck0l.github.io/tarzan-recomp/
+https://nekiklokan.github.io/tarzan-recomp/

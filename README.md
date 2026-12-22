@@ -1,6 +1,6 @@
 # Disney's Tarzan Recompiled (v0.1.1 alpha)
 
-Native Windows x64 and Linux x86_64 static recompilation of *Disney's Tarzan* for the original PlayStation (USA Original, `SCUS-94456`), built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) (fork: [neck0l/psxrecomp](https://github.com/neck0l/psxrecomp), branch `chickenrun-cd-dma`, commit `80b80138`). The game's MIPS R3000A code is translated to C, compiled natively, and run against psxrecomp's PS1 hardware layer (OpenGL renderer, SPU, CD-ROM/XA, MDEC, GTE, pads and memory cards).
+Native Windows x64 and Linux x86_64 static recompilation of *Disney's Tarzan* for the original PlayStation (USA Original, `SCUS-94456`), built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) (fork: [nekiklokan/psxrecomp](https://github.com/nekiklokan/psxrecomp), branch `chickenrun-cd-dma`, commit `80b80138`). The game's MIPS R3000A code is translated to C, compiled natively, and run against psxrecomp's PS1 hardware layer (OpenGL renderer, SPU, CD-ROM/XA, MDEC, GTE, pads and memory cards).
 
 No game files, BIOS images, generated code or compiled binaries are committed to this repository. Release packages also contain no disc image and no retail BIOS.
 
@@ -8,7 +8,7 @@ No game files, BIOS images, generated code or compiled binaries are committed to
 
 ## Status at a Glance
 
-**Tracker: ~70% complete, first-level verification only.** Numbers, runs and milestone checks live in [docs/data/tracker.json](docs/data/tracker.json) and on the [Coverage & Progress Tracker](https://neck0l.github.io/tarzan-recomp/).
+**Tracker: ~70% complete, first-level verification only.** Numbers, runs and milestone checks live in [docs/data/tracker.json](docs/data/tracker.json) and on the [Coverage & Progress Tracker](https://nekiklokan.github.io/tarzan-recomp/).
 
 **Works now (verified in this alpha, USA Original `SCUS-94456`, on Windows x64 and Linux x86_64):**
 
@@ -100,7 +100,7 @@ Real 960x720 frames from the Windows x64 build on the USA Original disc (no mock
 
 ## Download
 
-Release packages are attached to the [v0.1.1 release](https://github.com/neck0l/tarzan-recomp/releases/tag/v0.1.1):
+Release packages are attached to the [v0.1.1 release](https://github.com/nekiklokan/tarzan-recomp/releases/tag/v0.1.1):
 
 - `TarzanRecomp-0.1.1-windows-x64.zip` - runnable Windows x64 build (executable, runtime libraries, OpenBIOS, mod catalog, input maps, docs). No disc, no retail BIOS, no generated code.
 - `TarzanRecomp-0.1.1-linux-x86_64.tar.gz` - portable Linux x86_64 build (ELF executable, assets, bundled OpenBIOS, mod catalog, input maps, desktop entry, docs). No disc, no retail BIOS, no generated code.
@@ -145,7 +145,7 @@ Controls: keyboard and gamepad mappings are configured in the launcher; the game
 
 ## Building from Source
 
-With submodules checked out at their pinned commits (`psxrecomp` points to the `neck0l/psxrecomp` fork, branch `chickenrun-cd-dma`, commit `80b80138`; `recomp-ui` `6b3e908`).
+With submodules checked out at their pinned commits (`psxrecomp` points to the `nekiklokan/psxrecomp` fork, branch `chickenrun-cd-dma`, commit `80b80138`; `recomp-ui` `6b3e908`).
 
 ### Windows x64
 
@@ -231,9 +231,9 @@ The shared `psxrecomp/tools/package_title_release.py` packager is not used for t
 - Runtime guard: compiled variants are CRC-guarded against live RAM, so runtime-patched bytes (26 bytes were observed modified at `0x800930B8` in `AE.` during earlier title-probe runs) or statically undiscovered entry points fall back to the runtime dirty-RAM interpreter rather than executing stale native code.
 - Effect on the verified route (OpenBIOS, same input scripts): `runs\verify_overlays` (13,000-frame title route) reaches 99.980% native with 1,071,989 interpreted instructions versus 99.890% / 5,957,892 before overlay AOT; `runs\verify_overlays_gameplay` (14,450-frame showcase route) reaches 99.972% native with 1,646,727 interpreted versus 99.807% / 11,442,796 before. Full analysis in `analysis/overlay_analysis.md`.
 
-### CD-ROM DMA fix (`neck0l/psxrecomp` `80b80138`)
+### CD-ROM DMA fix (`nekiklokan/psxrecomp` `80b80138`)
 
-- The `psxrecomp` submodule points to commit `80b80138` on branch `chickenrun-cd-dma` of the `neck0l/psxrecomp` fork (the same pin as Chicken Run Recompiled). It latches the in-flight CD-DMA destination and step at kick instead of following the live `channels[3]` registers, so a pending multi-frame CD-DMA transfer is not redirected when the guest rewrites `MADR`/`BCR`/`CHCR` for a later request. The rest of the engine is the upstream psxrecomp tree at that fork point.
+- The `psxrecomp` submodule points to commit `80b80138` on branch `chickenrun-cd-dma` of the `nekiklokan/psxrecomp` fork (the same pin as Chicken Run Recompiled). It latches the in-flight CD-DMA destination and step at kick instead of following the live `channels[3]` registers, so a pending multi-frame CD-DMA transfer is not redirected when the guest rewrites `MADR`/`BCR`/`CHCR` for a later request. The rest of the engine is the upstream psxrecomp tree at that fork point.
 
 ### Linux x86_64 build notes
 
@@ -292,4 +292,4 @@ Linux x86_64 runs (v0.1.1 release package, Debian 12, Xvfb 1280x800x24 + Mesa 22
 
 ## Credits and Legal
 
-Built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) (fork [neck0l/psxrecomp](https://github.com/neck0l/psxrecomp)) and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui). OpenBIOS is from PCSX-Redux (MIT). *Disney's Tarzan* was developed by Eurocom and published by Sony Computer Entertainment America (North America, 1999); the later USA Rerelease was published by Take-Two Interactive. Tarzan and Disney's Tarzan are trademarks of their respective owners; this is an unofficial fan project, not affiliated with or endorsed by Disney, Eurocom, Sony Computer Entertainment or Take-Two Interactive. No game assets are distributed. Project code is licensed under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`); the submodules keep their own licenses.
+Built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) (fork [nekiklokan/psxrecomp](https://github.com/nekiklokan/psxrecomp)) and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui). OpenBIOS is from PCSX-Redux (MIT). *Disney's Tarzan* was developed by Eurocom and published by Sony Computer Entertainment America (North America, 1999); the later USA Rerelease was published by Take-Two Interactive. Tarzan and Disney's Tarzan are trademarks of their respective owners; this is an unofficial fan project, not affiliated with or endorsed by Disney, Eurocom, Sony Computer Entertainment or Take-Two Interactive. No game assets are distributed. Project code is licensed under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`); the submodules keep their own licenses.

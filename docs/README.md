@@ -1,7 +1,7 @@
 # docs/ — Disney's Tarzan Recompiled static site (GitHub Pages root)
 
 Static, self-contained site for the **Disney's Tarzan Recompiled** project (PS1, USA Original, `SCUS-94456`).
-No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL: <https://neck0l.github.io/tarzan-recomp/>.
+No build step, no external fonts, no CDNs, no analytics, no cookies. Target URL: <https://nekiklokan.github.io/tarzan-recomp/>.
 
 ## Files
 
@@ -65,8 +65,8 @@ Always run `sync_fallback.mjs` after any `tracker.json` change before committing
 
 ## Notes
 
-- External links point at `github.com/neck0l/tarzan-recomp` (repo, releases, release assets), `neck0l.github.io/tarzan-recomp/`
-  (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/neck0l/psxrecomp` and `recomp.fyi`.
+- External links point at `github.com/nekiklokan/tarzan-recomp` (repo, releases, release assets), `nekiklokan.github.io/tarzan-recomp/`
+  (Pages tracker), `github.com/RetroPortingToolKit/psxrecomp`, `github.com/nekiklokan/psxrecomp` and `recomp.fyi`.
 - Only `.webp` and `.svg` images are used; no PNGs are added to `docs/`.
 - `docs/media/*.webp` are real game captures from the Windows x64 build and remain the property of their respective owners; the project is an unofficial fan project. The Linux x86_64 verification captures live outside the repo (release report) and are not embedded on the page.
 - Captures come from `runs/menu_probe`, `runs/title_probe`, `runs/gameplay_moves`, `runs/gameplay_probe1`, `runs/menu_full` and `runs/scph5501_play` (via `analysis/site_captures/`), with input scripts under `analysis/inputs/`; those run folders, scripts and source PNGs are local verification artifacts and are not part of the repository.

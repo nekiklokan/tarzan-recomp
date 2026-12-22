@@ -39,4 +39,4 @@ Windows x64 and Linux x86_64. Untested: levels 2-13, bosses, bonus levels,
 endings, combat, in-game memory-card save/load and audio by ear. With --bios
 scph5501.bin the runtime logs HLE BIOS with the shell skipped.
 See README.md, CHANGELOG.md and the online tracker:
-https://neck0l.github.io/tarzan-recomp/
+https://nekiklokan.github.io/tarzan-recomp/
