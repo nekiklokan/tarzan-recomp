@@ -11,7 +11,8 @@ Static site for Disney's Tarzan Recompiled, served by GitHub Pages at <https://n
 | `app.js` | Fetches `data/tracker.json` and renders the tracker blocks; handles copy buttons and nav scroll-spy. Uses the inline snapshot when `fetch` fails (for example on `file://`). |
 | `data/tracker.json` | Source of truth for tracker values, labels, workstreams, milestones, overlays, runs and checksums. |
 | `assets/favicon.svg` | Pixel-leaf favicon. |
-| `tools/sync_fallback.mjs` | Refreshes the inline fallback blocks in `index.html` from `data/tracker.json` using the renderers in `app.js`. |
+| `tools/sync_fallback.mjs` | Refreshes the inline fallback blocks in `index.html` from `data/tracker.json` using the renderers in `app.js`. Keeps the checkout's line endings and writes only when a block changes. |
+| `technical-notes.md` | Toolchain pins, disc and overlay addresses, build/capture flags, per-run instruction totals and Linux WAV/frame comparison data. Linked from the root `README.md`. |
 | `media/*.webp` | 960×720 captures from the Windows x64 build, converted from PNG at quality 84 with no cropping, scaling or compositing. |
 
 Release information (`v0.1.1`, assets and archive SHA-256 values) is in `tracker.json`. The Download buttons and asset filenames in `index.html` are static and must match the release and `tracker.json`.

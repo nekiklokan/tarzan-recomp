@@ -142,9 +142,7 @@ python tools\package_release.py --platform all --toolchain-bin "$env:PSXRECOMP_T
 
 The packager refuses disc images, retail BIOS files, generated C or binaries outside the allow-lists and writes one top-level folder per archive (mode `0755` for `TarzanRecomp`, `0644` for other files). `packaging/release.toml` matches `title.toml`; the shared `package_title_release.py` is unused because it pins OpenBIOS + SCPH-1001.
 
-## Technical notes
-
-- The `psxrecomp` pin `80b80138` on `chickenrun-cd-dma` (same as Chicken Run Recompiled) latches the in-flight CD-DMA destination and step at kick, so a pending multi-frame transfer is not redirected when the guest rewrites `MADR`/`BCR`/`CHCR`. `A/AE.` (LBA 296) and `A/AF.` (LBA 351) load at slot `0x800898D0` via runner `0x800291B4`; overlay AOT uses `aot/overlays.json` (2 recipes, required entries 3/3 and 4/4, `full_static_coverage_proven: false`). Before overlay AOT the verified scripts ran at 99.890% (5,957,892 interpreted) and 99.807% (11,442,796 interpreted).
+Technical notes: [docs/technical-notes.md](docs/technical-notes.md)
 
 ## Credits and license
 
