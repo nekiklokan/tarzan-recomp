@@ -12,7 +12,7 @@
     "Linux"
   ],
   "toolchain": "Psxrecomp",
-  "approach": "Static recompilation of the MIPS R3000A code to C on psxrecomp's native runtime; the boot executable SCUS_944.56 and both AE./AF. code overlays are compiled ahead of time from aot/overlays.json.",
+  "approach": "Static recompilation (MIPS R3000A to C) with native runtime; boot executable SCUS_944.56 plus both AE./AF. code overlays statically recompiled via aot/overlays.json",
   "original": [
     {
       "region": "USA",
@@ -29,7 +29,7 @@
   ],
   "links": [
     {
-      "label": "Progress tracker",
+      "label": "Coverage & progress tracker",
       "url": "https://nekiklokan.github.io/tarzan-recomp/"
     },
     {
@@ -50,9 +50,9 @@
     }
   ],
   "help": [
-    "Playtesting levels 2-13, boss fights, bonus levels and endings",
-    "Testing in-game memory-card save and load",
-    "Checking music, voice and XA audio by ear",
+    "Playtesting levels 2-13, bosses, bonus levels and endings",
+    "Verifying in-game memory-card save/load",
+    "Checking audio, music and XA voice mixing by ear",
     "Reviewing overlay AOT coverage and remaining interpreted targets"
   ],
   "tags": [
