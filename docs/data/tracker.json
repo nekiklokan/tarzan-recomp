@@ -11,13 +11,13 @@
     "stage_short": "PRE-RELEASE",
     "snapshot": "2026-12-22",
     "data_file": "docs/data/tracker.json",
-    "source_note": "Single source of truth for every tracker number and label on this site. Checked milestones are verified in the v0.1.1 pre-release on the USA Original disc (Windows x64 and Linux x86_64); open boxes are not yet tested, which is not a failure: they simply have not been covered by a verification run yet."
+    "source_note": "Tracker data for the v0.1.1 pre-release on the USA Original disc, tested on Windows x64 and Linux x86_64. Checked items were covered by a verification run; open items have not been tested yet."
   },
   "overall": {
     "percent": 70,
     "label": "Completion tracker",
     "summary": "5 of 8 workstreams verified · 3 untested",
-    "note": "Weighted from the workstreams below. Verified workstreams count at their full weight; untested workstreams count as 0% until a verification run actually covers them. No partial credit is guessed, and static overlay coverage is not claimed to be exhaustive."
+    "note": "Weighted from the workstreams below. Verified workstreams count at full weight; untested ones count as 0% until a run covers them."
   },
   "stats": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "id": "overlays",
-      "label": "Overlays AOT static",
+      "label": "Static overlays",
       "value": "2/2",
-      "detail": "AE. 2,750 + AF. 5,776 guarded variants · shared slot 0x800898D0",
+      "detail": "AE. 2,750 + AF. 5,776 guarded variants at shared slot 0x800898D0",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -56,7 +56,7 @@
       "id": "native",
       "label": "Native instructions",
       "value": "99.97%",
-      "detail": "Windows + Linux identical · gameplay 14,451 VBlanks / 1,646,727 interpreted · title 13,001 / 1,071,989",
+      "detail": "Windows and Linux give the same counts: gameplay 14,451 VBlanks with 1,646,727 interpreted; title 13,001 with 1,071,989.",
       "state": "measured",
       "state_label": "MEASURED"
     },
@@ -64,7 +64,7 @@
       "id": "overall",
       "label": "Overall tracker",
       "value": "~70%",
-      "detail": "boot → title → story → Level 1 verified on Windows x64 + Linux x86_64 · overlays AOT static · full game pending",
+      "detail": "Boot through Level 1 verified on Windows x64 and Linux x86_64; overlays statically recompiled; full game untested.",
       "state": "wip",
       "state_label": "IN PROGRESS"
     }
@@ -72,12 +72,12 @@
   "tracks": [
     {
       "id": "disc",
-      "label": "Disc & boot EXE analysis",
+      "label": "Disc and boot EXE analysis",
       "weight": 10,
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "USA Original whole-bin and Track 01 digests, ISO9660 tree (574 files), the 572-entry (LBA, size) resource table, the two code overlays AE./AF. and the SCUS_944.56 PS-X EXE header are checked against the disc. The 2002 Take-Two Rerelease (SLUS-01537) is analysed for comparison only and is not supported."
+      "note": "USA Original whole-bin and Track 01 digests, the 574-file ISO9660 tree, the 572-entry (LBA, size) resource table, both code overlays AE./AF. and the SCUS_944.56 PS-X EXE header all match the disc. The 2002 Take-Two Rerelease (SLUS-01537) was checked for comparison only and is not supported."
     },
     {
       "id": "main_exe",
@@ -86,7 +86,7 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "643 first-pass JAL seeds → 2,006 functions across 78 generated C shards (2,753,322 lines) → 1,393 dispatch entries. The emitter's mid-function split pre-pass hit its 256-pass cap; any unresolved split targets show up as interpreted instructions at runtime."
+      "note": "643 first-pass JAL seeds produced 2,006 functions across 78 C shards (2,753,322 lines) and 1,393 dispatch entries. The mid-function split pre-pass hit its 256-pass cap, so unresolved targets show up as interpreted instructions at runtime."
     },
     {
       "id": "overlays",
@@ -95,43 +95,43 @@
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "AE. (front-end, 111,044 B) and AF. (gameplay engine, 369,860 B) share slot 0x800898D0 and are compiled from a disc-derived AOT profile into 8,526 guard-audited static variants (AE. 2,750 · AF. 5,776), with all 7 loader-required entries verified. On the AOT-static build the interpreted count fell 82–86% and all 20 compared frames are byte-identical to the pre-AOT runs. Coverage is bounded by disc-only discovery and is not proven exhaustive."
+      "note": "AE. (front end, 111,044 B) and AF. (gameplay engine, 369,860 B) share slot 0x800898D0 and compile from a disc-derived profile into 8,526 guarded variants (2,750 + 5,776), with all 7 required entry points verified. Coverage is not proven exhaustive, but interpreted instructions fell 82-86% and all 20 compared frames matched the pre-AOT runs."
     },
     {
       "id": "route",
-      "label": "Boot → logos → intro FMV → title menu → story FMV → Level 1 gameplay → pause",
+      "label": "Boot, menus, story FMV, Level 1 gameplay and pause",
       "weight": 25,
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "Runs with logs cover title, Options (Sound, Controller, Movies), Load Game (empty), START GAME → story FMV → \"Welcome to the Jungle\" card → Level 1 running, CROSS jumps, UP climbing, pickups and pause/unpause. On the AOT-static build the showcase route (verify_overlays_gameplay, 14,451 VBlank rows) runs at 99.972% native and the title route (verify_overlays, 13,001 VBlank rows) at 99.980%. The Linux x86_64 build reproduces both AOT-static routes with identical VBlank, native and interpreted counts (Xvfb + Mesa llvmpipe software OpenGL)."
+      "note": "Runs with logs cover the title screen, Options (Sound, Controller, Movies), Load Game (empty), START GAME, the story FMV, the \"Welcome to the Jungle\" card and Level 1 running, jumps, climbing, pickups and pause/unpause. The AOT-static build reaches 99.980% native on the title route (13,001 VBlank rows) and 99.972% on the showcase route (14,451 VBlank rows); Linux reproduces the same counts under Xvfb and Mesa llvmpipe."
     },
     {
       "id": "scph5501",
-      "label": "SCPH-5501 image selected (HLE backend): title + Level 1",
+      "label": "SCPH-5501 image (HLE backend)",
       "weight": 5,
       "value": 100,
       "state": "verified",
       "state_label": "VERIFIED",
-      "note": "With your own SCPH-5501 image (Windows x64): title, story card, Level 1 running, CROSS jump, pause/unpause and running reproduced in 13,501 frames at 99.856% native. The log reports bios_backend=HLE (LLE fallback) with the shell skipped — the retail BIOS shell itself is not executed. The Linux runs used the bundled OpenBIOS."
+      "note": "With your own SCPH-5501 image on Windows x64, the title screen, story card and Level 1 running, jumping, pause/unpause and movement reproduce in 13,501 frames at 99.856% native. The log shows bios_backend=HLE (LLE fallback) with the shell skipped, so retail BIOS code is not executed; Linux runs used OpenBIOS."
     },
     {
       "id": "full_game",
-      "label": "Levels 2–13, bosses, bonus levels, endings & full playthrough",
+      "label": "Levels 2-13, bosses, bonus levels, endings and full playthrough",
       "weight": 20,
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Not yet tested. Level 1 \"Welcome to the Jungle\" is verified; the other story levels, boss fights (Sabor, Clayton), the five bonus levels, the ending and any full playthrough have not been walked. Combat, rope/vine swings and level completion are untested."
+      "note": "Level 1 \"Welcome to the Jungle\" is verified; the other story levels, boss fights (Sabor, Clayton), the five bonus levels, the ending and any full playthrough have not been played. Combat, rope/vine swings and level completion are also untested."
     },
     {
       "id": "memcard",
-      "label": "In-game memory-card save / load",
+      "label": "In-game memory-card save and load",
       "weight": 5,
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Memory-card files are created at boot and Jane's Load Game board opens (shown as Empty on a fresh run), but saving after a level tally and loading a real save were not exercised."
+      "note": "Memory-card files are created at boot and the Load Game screen opens with an empty board, but saving after a level tally and loading an existing save have not been tested."
     },
     {
       "id": "audio",
@@ -140,112 +140,112 @@
       "value": 0,
       "state": "untested",
       "state_label": "UNTESTED",
-      "note": "Captured WAVs are non-silent on Windows and Linux with a continuous music/event mix during the move run and quiet gaps where the game is silent; nothing has been reviewed by ear, and CD-DA track playback is untested. Linux captures used SDL_AUDIODRIVER=dummy (SPU mix written to WAV)."
+      "note": "Captured WAVs are non-silent on Windows and Linux, but nothing has been checked by ear and CD-DA track playback is untested."
     }
   ],
   "milestones": [
     {
       "id": "disc_analysis",
-      "label": "Disc analysis — hashes, ISO9660, SYSTEM.CNF, boot EXE, resource table",
+      "label": "Disc analysis: hashes, ISO9660, SYSTEM.CNF, boot EXE, resource table",
       "state": "verified",
-      "note": "Whole bin 559,754,832 bytes, SHA-1 88745d36c18399ef3a7607486342ef42fbbb6321 · 574 files, 572-entry (LBA,size) table at 0x80059DC8 · SCUS_944.56, 501,760 bytes, load 0x80010000, entry 0x8002FF0C, text 0x0007A000, stack 0x801FFF00"
+      "note": "Whole .bin: 559,754,832 bytes, SHA-1 88745d36c18399ef3a7607486342ef42fbbb6321. ISO9660 has 574 files and a 572-entry (LBA, size) table at 0x80059DC8; SCUS_944.56 is 501,760 bytes with load 0x80010000, entry 0x8002FF0C, text 0x0007A000 and stack 0x801FFF00."
     },
     {
       "id": "main_exe",
       "label": "Boot EXE static recompilation (SCUS_944.56)",
       "state": "verified",
-      "note": "643 first-pass JAL seeds · 2,006 functions · 78 generated C shards (2,753,322 lines) · 1,393 dispatch entries · split pre-pass non-convergence noted as a known limit"
+      "note": "643 first-pass JAL seeds produced 2,006 functions across 78 C shards (2,753,322 lines) and 1,393 dispatch entries. The mid-function split pre-pass did not converge within 256 passes; unresolved targets remain interpreted."
     },
     {
       "id": "overlays",
-      "label": "Code overlays A/AE. and A/AF. statically recompiled from a disc-derived AOT profile",
+      "label": "Code overlays A/AE. and A/AF. statically recompiled",
       "state": "verified",
-      "note": "2/2 images (AE. 111,044 B · AF. 369,860 B at shared slot 0x800898D0) → 8,526 guard-audited static variants (AE. 2,750 · AF. 5,776) in 3 generated C files · all 7 loader-required entries verified, all guards match disc bytes · full_static_coverage_proven: false (bounded by disc-only discovery)"
+      "note": "AE. (111,044 B) and AF. (369,860 B) load into slot 0x800898D0 and compile into 8,526 guarded static variants (2,750 + 5,776) in 3 C files. All 7 loader-required entries are verified and all guards match disc bytes, but full_static_coverage_proven is false because discovery is disc-only."
     },
     {
       "id": "cold_boot",
       "label": "Cold boot, SCEA / Disney Interactive / Eurocom logos and intro FMV",
       "state": "verified",
-      "note": "boot_probe: SCEA at frame 300, Disney Interactive 900–1200, Eurocom 1800–2100, intro cinematic from 2700 · BIOS phase ends at game entry frame 154 (OpenBIOS LLE) · 3,001 VBlanks at 100.000% native"
+      "note": "SCEA runs at frame 300, Disney Interactive at 900-1200, Eurocom at 1800-2100 and the intro cinematic starts at 2700. The OpenBIOS LLE phase ends at game entry frame 154; boot_probe records 3,001 VBlanks at 100.000% native."
     },
     {
       "id": "title",
-      "label": "Title screen — START GAME / OPTIONS / LOAD GAME",
+      "label": "Title screen: START GAME / OPTIONS / LOAD GAME",
       "state": "verified",
-      "note": "Stable from about frame 9700 (menu_probe 9970, menu_full 9950, verify_overlays 9900) · DOWN/UP move the highlight, CROSS selects, START begins a new game directly · idle timeout auto-starts the intro FMV near frame 11700"
+      "note": "The title menu is stable from about frame 9700 (menu_probe 9970, menu_full 9950, verify_overlays 9900). DOWN/UP move the highlight, CROSS selects and START begins a new game directly; the idle timeout auto-starts the intro FMV near frame 11700."
     },
     {
       "id": "menus",
       "label": "Options (Difficulty, Controller, Sound, Movies) and Load Game screens",
       "state": "verified",
-      "note": "Professor Porter's easel lists Difficulty / Controller / Sound / Movies; Sound (Music, Sfx), Controller (Vibration On, Configure) and Movies (\"Jungle welcome\") opened and exited with TRIANGLE · Jane's Load Game board shows \"Empty\" (no saves) · changing values was not exercised"
+      "note": "Professor Porter's easel lists Difficulty, Controller, Sound and Movies; the Sound (Music, Sfx), Controller (Vibration On, Configure) and Movies (\"Jungle welcome\") submenus were opened and exited with TRIANGLE. Jane's Load Game board shows \"Empty\" with no saves; changing option values was not tested."
     },
     {
       "id": "story_fmv",
-      "label": "START GAME → story FMV → \"Welcome to the Jungle\" card",
+      "label": "START GAME, story FMV and \"Welcome to the Jungle\" card",
       "state": "verified",
-      "note": "START GAME plays the opening FMV (Kala and the gorillas, baby Tarzan, vine swing); CROSS at 10800 skips it · the \"Welcome to the Jungle\" card holds 11000–11700 and gameplay starts near 11900 · reproduces on the AOT-static build (verify_overlays)"
+      "note": "START GAME plays the opening FMV (Kala and the gorillas, baby Tarzan, vine swing), and CROSS at frame 10800 skips it. The \"Welcome to the Jungle\" card holds from 11000 to 11700 and gameplay starts near 11900; the AOT-static build reproduces this route in verify_overlays."
     },
     {
       "id": "gameplay_l1",
-      "label": "Level 1 gameplay — HUD, running, jumps, climb, pickups, pause",
+      "label": "Level 1 gameplay: HUD, running, jumps, climb, pickups, pause",
       "state": "verified",
-      "note": "Young Tarzan runs left/right, CROSS standing and running jumps, UP climbs the foreground trunk, DOWN/CIRCLE crouch poses, SQUARE fruit-holding pose · token and \"I\" letter pickups update the HUD · pause (PAUSED / CONTINUE / QUIT) and unpause work · QUIT, combat and damage were not exercised"
+      "note": "Young Tarzan runs left and right, jumps with CROSS (standing and running), climbs the foreground trunk with UP, crouches with DOWN/CIRCLE and raises a fruit with SQUARE. Token and \"I\" pickups update the HUD, and pause (PAUSED / CONTINUE / QUIT) and unpause work; QUIT, combat and damage were not tested."
     },
     {
       "id": "route_native",
-      "label": "Native guest instructions 99.97–99.98% on the AOT-static verification runs",
+      "label": "Native guest instructions 99.97-99.98% on the AOT-static verification runs",
       "state": "verified",
-      "note": "verify_overlays 99.980% (13,001 frames, 1,071,989 interpreted = missed) · verify_overlays_gameplay 99.972% (14,451 frames, 1,646,727) · pre-AOT gameplay runs were 99.80–99.94% · no crash or hang in any run · identical instruction counts on Linux x86_64"
+      "note": "verify_overlays runs at 99.980% native (13,001 VBlank rows, 1,071,989 interpreted), and verify_overlays_gameplay at 99.972% (14,451 VBlank rows, 1,646,727 interpreted). Pre-AOT gameplay runs were 99.80-99.94%, no run crashed or hung, and Linux x86_64 gives identical counts."
     },
     {
       "id": "linux_build",
-      "label": "Linux x86_64 build — title + Level 1 showcase routes (Xvfb + Mesa llvmpipe)",
+      "label": "Linux x86_64 build: title and Level 1 showcase routes",
       "state": "verified",
-      "note": "Debian 12, glibc 2.36, GCC 12.2 ELF; OpenBIOS: verify_title_linux 13,001 VBlanks at 99.980% native (5,406,724,684 / 1,071,989 interpreted) and verify_gameplay_linux 14,451 VBlanks at 99.972% (5,948,804,274 / 1,646,727) — identical to Windows · Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical. · WAV non-silent · hardware GPU untested"
+      "note": "Debian 12 (glibc 2.36, GCC 12.2): verify_title_linux gives 13,001 VBlanks at 99.980% native (5,406,724,684 / 1,071,989 interpreted) and verify_gameplay_linux gives 14,451 VBlanks at 99.972% (5,948,804,274 / 1,646,727), identical to Windows. Title frames differ only by OpenGL rounding (3 of 11 byte-identical; at most 1 LSB in 2D and 21 LSB in 3D), gameplay frames show the same scenes with at most 28 LSB difference, both WAVs are byte-identical, and hardware GPU rendering on Linux is untested."
     },
     {
       "id": "scph5501",
-      "label": "SCPH-5501 image selected — title + Level 1 gameplay route",
+      "label": "SCPH-5501 image (HLE backend): title and Level 1 route",
       "state": "verified",
-      "note": "scph5501_probe: title 9700–11600, 99.973% native (15,201 frames) · scph5501_play: START → story card → Level 1 run, jump, pause/unpause, run, 99.856% native (13,501 frames) · log reports bios_backend=HLE (LLE fallback), shell skipped · Windows x64 only"
+      "note": "scph5501_probe shows the title from 9700 to 11600 at 99.973% native (15,201 frames). scph5501_play covers START, story card, Level 1 running, jumping, pause/unpause and running at 99.856% native (13,501 frames); the log reports bios_backend=HLE (LLE fallback) with the shell skipped, on Windows x64 only."
     },
     {
       "id": "later_levels",
       "label": "Levels 2–13 and boss fights (Sabor, Clayton)",
       "state": "untested",
-      "note": "Untested — not yet played in a verification run; combat and damage are also untested"
+      "note": "Levels 2-13 and the boss fights (Sabor, Clayton) have not been played in a verification run; combat and damage are also untested."
     },
     {
       "id": "bonus_levels",
       "label": "Bonus levels (Stork Ride, Jungle Cruise, Tree Surfing, Terk and Tantor, Jungle Jumpin')",
       "state": "untested",
-      "note": "Untested — the routes and sketch-piece unlocks have not been walked"
+      "note": "The bonus levels and their sketch-piece unlocks have not been walked."
     },
     {
       "id": "endings",
       "label": "Ending, credits and full playthrough",
       "state": "untested",
-      "note": "Untested — no level completion or full run yet"
+      "note": "No level completion or full playthrough has been tested."
     },
     {
       "id": "memcard",
-      "label": "In-game memory-card save / load",
+      "label": "In-game memory-card save and load",
       "state": "untested",
-      "note": "Untested — the Load Game board opens empty on a fresh run; saving after a level tally and loading an existing save were not exercised"
+      "note": "The Load Game board opens empty on a fresh run; saving after a level tally and loading an existing save have not been tested."
     },
     {
       "id": "audio",
-      "label": "Audio by ear — music, voice and XA / CD-DA mixing",
+      "label": "Audio by ear: music, voice and XA / CD-DA mixing",
       "state": "untested",
-      "note": "Untested — captured WAVs are non-silent (continuous music/event bed in the move run) but have not been reviewed by ear; CD-DA track playback is unverified"
+      "note": "Captured WAVs are non-silent, but no audio has been checked by ear and CD-DA track playback is untested."
     }
   ],
   "overlays": [
     {
       "slot": 0,
       "member": "A/AE.",
-      "role": "Front-end, menus & level select",
+      "role": "Front end, menus and level select",
       "lba": 296,
       "size": 111044,
       "load_base": "0x800898D0",
@@ -280,13 +280,13 @@
   "runs": [
     {
       "id": "verify_title_linux",
-      "label": "Linux x86_64: AOT-static title → story → Level 1 start",
+      "label": "Linux x86_64: AOT-static title, story and Level 1 start",
       "dir": "runs/verify_title_linux",
       "bios": "OpenBIOS (LLE)",
       "frames": "13,001",
       "native": "99.980%",
       "interpreted": "1,071,989",
-      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, title_probe script, 960x720 captures. Identical counts to Windows verify_overlays. Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical.",
+      "note": "v0.1.1 Linux tar.gz on Debian 12 with Xvfb and Mesa llvmpipe software OpenGL 4.5, title_probe script, 960x720 captures; counts match Windows verify_overlays, 3 of 11 frames are byte-identical and the rest differ by at most 1 LSB in 2D or 21 LSB in 3D, and the WAV is byte-identical.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -298,19 +298,19 @@
       "frames": "14,451",
       "native": "99.972%",
       "interpreted": "1,646,727",
-      "note": "v0.1.1 Linux tar.gz, Debian 12, Xvfb + Mesa llvmpipe software OpenGL 4.5, gameplay_final script, 960x720 captures. Identical counts to Windows verify_overlays_gameplay. Title: 3/11 frames byte-identical, rest within 1 LSB (2D) or 21 LSB (3D); gameplay: same scenes, max 28 LSB rounding diff; both WAVs byte-identical.",
+      "note": "v0.1.1 Linux tar.gz on Debian 12 with Xvfb and Mesa llvmpipe software OpenGL 4.5, gameplay_final script, 960x720 captures; counts match Windows verify_overlays_gameplay, all 9 frames show the same scenes with at most 28 LSB rounding difference, and the WAV is byte-identical.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "verify_overlays",
-      "label": "AOT-static route: title → story → Level 1 start",
+      "label": "AOT-static route: title, story and Level 1 start",
       "dir": "runs/verify_overlays",
       "bios": "OpenBIOS (LLE)",
       "frames": "13,001",
       "native": "99.980%",
       "interpreted": "1,071,989",
-      "note": "AOT-static release build, title_probe script: title, story FMV, \"Welcome to the Jungle\" card, Level 1 start. Interpreted count −82.0% vs baseline; 11/11 captured frames byte-identical to runs/title_probe. Also reproduced by the Linux x86_64 v0.1.1 build with identical counts.",
+      "note": "AOT-static release build with the title_probe script (title, story FMV, \"Welcome to the Jungle\" card, Level 1 start); interpreted instructions are down 82.0% from baseline, all 11 captured frames match runs/title_probe byte for byte, and Linux x86_64 reproduces the same counts.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -322,7 +322,7 @@
       "frames": "14,451",
       "native": "99.972%",
       "interpreted": "1,646,727",
-      "note": "AOT-static release build, gameplay_final showcase script: run right, CROSS jump, SQUARE, climb UP/DOWN, run left, pause/unpause, run right. Interpreted count −85.6% vs baseline; 9/9 captured frames byte-identical to runs/gameplay_final. Also reproduced by the Linux x86_64 v0.1.1 build with identical counts.",
+      "note": "AOT-static release build with the gameplay_final showcase script (run right, CROSS jump, SQUARE, climb UP/DOWN, run left, pause/unpause, run right); interpreted instructions are down 85.6% from baseline, all 9 captured frames match runs/gameplay_final byte for byte, and Linux x86_64 reproduces the same counts.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -334,79 +334,79 @@
       "frames": "3,001",
       "native": "100.000%",
       "interpreted": "40",
-      "note": "SCEA at frame 300, Disney Interactive 900–1200, Eurocom 1800–2100, intro cinematic from 2700; BIOS phase ends at game entry frame 154. Quick build, stops before the story FMV.",
+      "note": "SCEA at frame 300, Disney Interactive 900-1200, Eurocom 1800-2100 and intro cinematic from 2700; the BIOS phase ends at game entry frame 154, and the quick build stops before the story FMV.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "title_probe",
-      "label": "Title & story-card timing",
+      "label": "Title and story-card timing",
       "dir": "runs/title_probe",
       "bios": "OpenBIOS (LLE)",
       "frames": "13,001",
       "native": "99.890%",
       "interpreted": "5,957,892",
-      "note": "Pre-AOT release build: START at 10100 → story FMV; CROSS at 10800 skips it; \"Welcome to the Jungle\" card 11000–11700; Level 1 gameplay from 11900.",
+      "note": "Pre-AOT release build: START at 10100, CROSS at 10800 skips the story FMV, the \"Welcome to the Jungle\" card runs 11000-11700 and Level 1 gameplay starts at 11900.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "menu_probe",
-      "label": "Title → Options probe",
+      "label": "Title to Options probe",
       "dir": "runs/menu_probe",
       "bios": "OpenBIOS (LLE)",
       "frames": "10,800",
       "native": "n/a",
       "interpreted": "n/a",
-      "note": "DOWN moves the highlight to OPTIONS, CROSS opens Professor Porter's Options screen. Log files were not captured (relative redirect); frame evidence only.",
+      "note": "DOWN moves the highlight to OPTIONS and CROSS opens Professor Porter's Options screen; logs were not captured (relative redirect), so this run has frame evidence only.",
       "state": "wip",
       "state_label": "FRAMES ONLY"
     },
     {
       "id": "menu_tour",
-      "label": "Options → Sound / Movies tour",
+      "label": "Options, Sound and Movies tour",
       "dir": "runs/menu_tour",
       "bios": "OpenBIOS (LLE)",
       "frames": "12,101",
       "native": "99.976%",
       "interpreted": "1,193,440",
-      "note": "Sound submenu (Music, Sfx) and Movies list (\"Jungle welcome\"); back to Options. Inputs pressed during long fades are swallowed.",
+      "note": "Sound submenu (Music, Sfx) and Movies list (\"Jungle welcome\") opened and returned to Options; inputs pressed during long fades were ignored.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "menu_full",
-      "label": "Full menu tour → START GAME",
+      "label": "Full menu tour and START GAME",
       "dir": "runs/menu_full",
       "bios": "OpenBIOS (LLE)",
       "frames": "13,201",
       "native": "99.958%",
       "interpreted": "2,304,611",
-      "note": "Options → Controller submenu → title → LOAD GAME (empty 2×5 board) → back → START GAME → story FMV starts.",
+      "note": "The run covered Options, the Controller submenu, the title, LOAD GAME (empty 2x5 board), back to the title and START GAME, which starts the story FMV.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "gameplay_probe1",
-      "label": "Unskipped story FMV → Level 1 → pause",
+      "label": "Unskipped story FMV, Level 1 and pause",
       "dir": "runs/gameplay_probe1",
       "bios": "OpenBIOS (LLE)",
       "frames": "14,601",
       "native": "99.940%",
       "interpreted": "3,657,371",
-      "note": "Full story FMV (gorillas, vine swing) → card → Level 1 gameplay; pause 13890–14090, unpause at 14110, movement resumes at 14410.",
+      "note": "Full story FMV (gorillas, vine swing), card and Level 1 gameplay, with pause at 13890-14090, unpause at 14110 and movement resuming at 14410.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "gameplay_moves",
-      "label": "Level 1 move set & pickups",
+      "label": "Level 1 move set and pickups",
       "dir": "runs/gameplay_moves",
       "bios": "OpenBIOS (LLE)",
       "frames": "14,201",
       "native": "99.802%",
       "interpreted": "11,597,666",
-      "note": "Run right/left, CROSS standing jump, SQUARE action pose, TRIANGLE, CIRCLE crouch, UP climb on the trunk, DOWN, running jump; token and \"I\" letter pickups register in the HUD.",
+      "note": "Run right/left, CROSS standing jump, SQUARE action pose, TRIANGLE, CIRCLE crouch, UP climb on the trunk, DOWN and running jump; token and \"I\" pickups register in the HUD.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
@@ -418,31 +418,31 @@
       "frames": "14,451",
       "native": "99.807%",
       "interpreted": "11,442,796",
-      "note": "Skip FMV → Level 1: run, CROSS jump, pause/unpause, run right; gray baby gorilla NPC observed in the clearing (no interaction attempted).",
+      "note": "Skip FMV, then Level 1 running, CROSS jump, pause/unpause and running right; a gray baby gorilla NPC is visible in the clearing, with no interaction attempted.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "scph5501_probe",
-      "label": "SCPH-5501 image — title & idle FMV",
+      "label": "SCPH-5501 image: title and idle FMV",
       "dir": "runs/scph5501_probe",
       "bios": "SCPH-5501 image (HLE)",
       "frames": "15,201",
       "native": "99.973%",
       "interpreted": "1,737,943",
-      "note": "image=SCPH-5501 loaded (bios_backend=HLE, shell skipped): title 9700–11600; idle timeout auto-starts the intro FMV from 11800.",
+      "note": "The SCPH-5501 image loaded (image=SCPH-5501, bios_backend=HLE, shell skipped), with the title at 9700-11600 and the idle timeout auto-starting the intro FMV from 11800.",
       "state": "verified",
       "state_label": "VERIFIED"
     },
     {
       "id": "scph5501_play",
-      "label": "SCPH-5501 image — Level 1 route",
+      "label": "SCPH-5501 image: Level 1 route",
       "dir": "runs/scph5501_play",
       "bios": "SCPH-5501 image (HLE)",
       "frames": "13,501",
       "native": "99.856%",
       "interpreted": "8,046,617",
-      "note": "Title → START → skip FMV → story card → Level 1 run, CROSS jump, pause/unpause, run right; exits cleanly.",
+      "note": "Title, START, skipped FMV, story card and Level 1 running, CROSS jump, pause/unpause and running right; the run exits cleanly.",
       "state": "verified",
       "state_label": "VERIFIED"
     }
@@ -489,7 +489,7 @@
     "overlay_count": 2,
     "aot_variants": 8526,
     "aot_recipes": 2,
-    "rerelease": "USA Rerelease SLUS-01537 (Redump 13339) — not supported",
+    "rerelease": "USA Rerelease SLUS-01537 (Redump 13339), not supported",
     "libcrypt": "None (Redump: Anti-modchip No, LibCrypt No)"
   },
   "release": {
@@ -558,28 +558,28 @@
       "algo": "SHA-256",
       "value": "f37db5db904a2c3dd31021275d7ea9159f2dabba74b731148a8617e87b32f6e3",
       "copy": true,
-      "note": "SHA256SUMS.txt on the v0.1.1 release page"
+      "note": "Listed in SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release archive TarzanRecomp-0.1.1-linux-x86_64.tar.gz",
       "algo": "SHA-256",
       "value": "f9f53132186d2134fa296944210e7cc1bb61e084859b86424e80ce1333941818",
       "copy": true,
-      "note": "SHA256SUMS.txt on the v0.1.1 release page"
+      "note": "Listed in SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release archive tarzan-recomp-v0.1.1-src.zip",
       "algo": "SHA-256",
       "value": "3a53bbd5f8b11c3b489e7d74e3cf36047021d0d2fa166a6ccc103e6249b65d09",
       "copy": true,
-      "note": "SHA256SUMS.txt on the v0.1.1 release page"
+      "note": "Listed in SHA256SUMS.txt on the v0.1.1 release page"
     },
     {
       "item": "Release metadata (SHA256SUMS.txt, RELEASE_MANIFEST.json)",
       "algo": "SHA-256",
       "value": null,
       "copy": false,
-      "note": "Published on the v0.1.1 release page (manifest lists archive hashes and build provenance)"
+      "note": "See RELEASE_MANIFEST.json on the v0.1.1 release page for archive hashes and build provenance."
     }
   ]
 }

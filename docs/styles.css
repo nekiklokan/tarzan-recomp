@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Disney's Tarzan Recompiled — static site styles
-   Deep-canopy jungle: night-green clearings, sunlit leaf greens, gold
-   "Welcome to the Jungle" lettering, carved-bark frames and a field-journal
-   checklist. No external fonts, images, trackers or CDNs.
+   Disney's Tarzan Recompiled - static site styles
+   Jungle palette, bark-framed sections and a paper checklist. No external
+   fonts, images, trackers or CDNs.
    ========================================================================== */
 
 :root {
@@ -898,7 +897,7 @@ section[id] {
   color: #e2dcc6;
 }
 
-/* ------------------------------ THE PLAN (field journal) ------------------------------ */
+/* ------------------------------ milestones ------------------------------ */
 
 .plan-paper {
   position: relative;

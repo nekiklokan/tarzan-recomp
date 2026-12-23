@@ -92,8 +92,8 @@
   function renderMeta(data, live) {
     var m = (data && data.meta) || {};
     var pill = live
-      ? '<span class="led led-good" aria-hidden="true"></span> Live from <code>docs/data/tracker.json</code>'
-      : '<span class="led led-warn" aria-hidden="true"></span> Built-in snapshot (inline fallback)';
+      ? '<span class="led led-good" aria-hidden="true"></span> Live tracker data'
+      : '<span class="led led-warn" aria-hidden="true"></span> Saved snapshot';
     var stage = [m.version, m.stage].filter(Boolean).join(" · ");
     return (
       '<p class="meta-pill">' + pill + "</p>" +
@@ -307,7 +307,7 @@
         : "";
       var cls = canCopy ? "hash" : "hash hash-note";
       var shown = pending
-        ? (c.note || "pending — see SHA256SUMS.txt on the release page")
+        ? (c.note || "pending; see SHA256SUMS.txt on the release page")
         : (c.copy === false && c.note ? c.note : c.value);
       return (
         "<tr>" +
@@ -327,7 +327,7 @@
       '<span><span class="led led-good"></span>' + esc(m.serial || "SCUS-94456") + "</span>" +
       (m.region ? "<span>" + esc(m.region) + "</span>" : "") +
       "<span>TRACKER " + esc(pctText(s.pct)) + "</span>" +
-      "<span>" + esc(String(m.version || "v0.1.0") + " " + String(m.stage_short || "PRE-RELEASE")) + "</span>" +
+      "<span>" + esc(String(m.version || "v0.1.1") + " " + String(m.stage_short || "PRE-RELEASE")) + "</span>" +
       (m.arch ? "<span>" + esc(String(m.arch).toUpperCase()) + "</span>" : "")
     );
   }
@@ -487,7 +487,7 @@
     if (meta) {
       meta.setAttribute(
         "title",
-        "Live tracker.json could not be loaded (" + (reason || "fetch unavailable") + "). Showing the inline snapshot baked into index.html; serve this folder over HTTP for live data."
+        "Live tracker data could not be loaded (" + (reason || "fetch unavailable") + "). Showing the saved snapshot; serve this folder over HTTP to load tracker.json."
       );
     }
     if (typeof console !== "undefined" && console.warn) {
@@ -498,6 +498,10 @@
   function loadTracker() {
     if (typeof fetch !== "function") {
       showFallback("fetch unavailable");
+      return;
+    }
+    if (typeof location !== "undefined" && location.protocol === "file:") {
+      showFallback("file:// preview");
       return;
     }
     fetch(TRACKER_URL, { cache: "no-store" })
